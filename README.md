@@ -1,6 +1,18 @@
 # sp-sas-ticket-graf
 
-Viser avhengighetene mellom ticketene i en epic i [`navikt/sas-issues`](https://github.com/navikt/sas-issues/issues) som en graf. Appen henter issuene fra GitHub på serveren og mellomlagrer svarene i minnet i hver pod i 10 minutter. Knappen «Hent på nytt» nede til høyre tømmer mellomlageret og henter alt på nytt. Hver ticket er farget etter status og lenker til issuet på GitHub.
+Viser specer og tickets i [`navikt/sas-issues`](https://github.com/navikt/sas-issues/issues) som grafer, slik at det er lett å se hva som er klart, hva som pågår, og hva som venter på noe annet.
+
+## Hva appen gjør
+
+- **Forsiden** viser alle epicene med status for ticketene. Ferdige epicer ligger i en egen seksjon.
+- **En epic** vises som en graf over ticketene, med piler for avhengighetene og en boks per fase. Hver ticket er farget etter status og lenker til issuet på GitHub.
+- **Tidslinjen** viser når epicene ble levert.
+
+Svarene fra GitHub mellomlagres i 10 minutter. Knappen «Hent på nytt» henter alt på nytt.
+
+## Integrasjoner
+
+- **Henter** issuer, labeler og avhengigheter fra GitHubs GraphQL-API, med et token som bare kan lese `navikt/sas-issues`.
 
 ## Kjøre lokalt
 
@@ -22,17 +34,7 @@ pnpm dev:mock
 
 ## Slik leser appen issuene
 
-- **Epic:** hver label som begynner med `epic:` blir en epic. Slugen etter `epic:` er adressen, for eksempel `/avklare-rettighetskategori`.
-- **Ferdig epic:** en epic der alle ticketene er lukket. Forsiden legger ferdige epicer i en egen seksjon som er lukket til du åpner den.
-- **Levert:** datoen siste ticket (uten specen) i en ferdig epic ble lukket, vist på `/tidslinje`.
-- **Spec:** issuet med labelen `spec-issue` i epicen er specen. Det tegnes ikke som en ticket, men tittelen blir overskriften og lenker til issuet.
-- **Avhengigheter:** GitHubs innebygde «blocked by». En pil går fra blokkereren til ticketen den blokkerer.
-- **Fase:** linjen `**Fase:** <n>` i issue-teksten. Tickets i samme fase tegnes i en egen boks. Boksen blir grønn med datoen for siste lukking når hele fasen er ferdig, og stiplet når ingenting i fasen er påbegynt.
-- **Navn på fasene:** den nummererte listen under `## Faser` (eller `**Faser:**`) i specen, i formen `1. **Navn.** beskrivelse. Ticketer: #1 og #2.` eller `1. Navn`. Navnet erstatter «Fase <n>» i fasestegene og vises etter «Fase <n>» i boksen og i tabellen. Beskrivelsen fram til `Ticketer:` vises når du holder over «?» ved navnet. Kan ikke listen leses, vises fasene med nummer som før.
-- **Utledede faser:** har ingen issues i epicen `**Fase:**`, deler appen epicen ved utrullingene. En utrulling er en ticket med tittel som «Rulle ut …», «Skru på …», «… i prod», «Fjerne togglen …» eller «Lansere …». Hver ticket havner i fasen til den første utrullingen den leder fram til. Ticketer som kommer etter siste utrulling, samles i fasen «Etter utrulling».
-- **Avslutter fasen:** utrullingen, eller den eneste ticketen i fasen som ingen andre i fasen venter på, merkes med et flagg.
-- **Repoer:** linjen `**Repo:**` i issue-teksten. Repoene vises som merkelapper på ticketen.
-- **Blokkeringer fra andre epicer** tegnes med stiplet kant og lenker til grafen for sin epic.
+Appen følger konvensjonene i [`docs/agents/issue-tracker.md`](https://github.com/navikt/helse-sas-meta/blob/main/docs/agents/issue-tracker.md) i sas-meta: labelen `epic:<slug>` samler en epic, `spec-issue` markerer specen, og GitHubs «blocked by» gir avhengighetene. Linjene `**Fase:**` og `**Repo:**` i issue-teksten gir fase og repo, og navnene på fasene hentes fra `## Faser` i specen. Mangler fasene, deler appen epicen ved utrullingene.
 
 | Status   | Regel                                         |
 | -------- | --------------------------------------------- |
@@ -41,7 +43,7 @@ pnpm dev:mock
 | Blokkert | Åpent, ikke tildelt og har åpne blokkeringer  |
 | Klar     | Åpent, ikke tildelt og uten åpne blokkeringer |
 
-Konvensjonene for issuene står i [`docs/agents/issue-tracker.md`](https://github.com/navikt/helse-sas-meta/blob/main/docs/agents/issue-tracker.md) i sas-meta.
+Detaljene står i `src/lib/tickets.ts`.
 
 ## Drift
 
@@ -86,3 +88,7 @@ Første gang må du kanskje installere nettleseren med `pnpm exec playwright ins
 ## Teknikk
 
 Next.js (App Router) med Tailwind, [React Flow](https://reactflow.dev/) for grafen og [elkjs](https://github.com/kieler/elkjs) for plasseringen av nodene. Kallene mot GitHub ligger i `src/lib/github.ts`, og reglene for status og graf i `src/lib/tickets.ts`.
+
+## Henvendelser
+
+Interne henvendelser kan sendes til [#sykepenger-værsågod](https://nav-it.slack.com/archives/C019637N90X) på Slack.
