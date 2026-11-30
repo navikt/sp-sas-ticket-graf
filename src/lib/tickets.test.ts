@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { fetchEpicSummary, fetchEpicIssues, fetchEpics, type Transport } from "./github";
+import { groupAvklaringer } from "./avklaringer";
+import { fetchAvklaringer, fetchEpicSummary, fetchEpicIssues, fetchEpics, type Transport } from "./github";
 import { layoutGraph, TICKET_HEIGHT, TICKET_WIDTH } from "./layout";
 import { buildEpicGraph, deriveStatus, isEpicDone, parseFase, parseFaser, parseRepos, type Issue } from "./tickets";
+import avklaringer from "../../fixtures/avklaringer.json";
 import epics from "../../fixtures/epics.json";
 import eksempel from "../../fixtures/epic-eksempel.json";
 
@@ -23,6 +25,14 @@ describe("deriveStatus", () => {
     expect(
       deriveStatus({ ...open, labels: ["mangler-avklaring"], assigneeCount: 1, openBlockerCount: 1 }),
     ).toBe("mangler-avklaring");
+  });
+
+  it("mangler avklaring når issuet er en åpen avklaring, også om det er tildelt", () => {
+    expect(deriveStatus({ ...open, labels: ["avklaring:juridisk"], assigneeCount: 1 })).toBe("mangler-avklaring");
+  });
+
+  it("er en vanlig ticket når avklaring-labelen har en ukjent type", () => {
+    expect(deriveStatus({ ...open, labels: ["avklaring:annet"] })).toBe("klar");
   });
 
   it("er ferdig når issuet er lukket, selv om det fortsatt har labelen mangler-avklaring", () => {
@@ -326,5 +336,45 @@ describe("layoutGraph", () => {
     };
     expect(absoluteX(901)).toBeLessThan(absoluteX(902));
     expect(absoluteX(905)).toBeLessThan(absoluteX(906));
+  });
+});
+
+describe("avklaringer", () => {
+  const transport: Transport = async <T>() => avklaringer as T;
+
+  it("henter type, epic og bare de åpne ticketene avklaringen blokkerer", async () => {
+    const [fag, juridisk, teknisk, gammel] = await fetchAvklaringer(transport);
+
+    expect(fag).toMatchObject({ number: 951, type: "fag", epic: "eksempel" });
+    expect(fag.blocks.map((it) => it.number)).toEqual([905, 906]);
+    expect(juridisk).toMatchObject({ type: "juridisk", epic: null });
+    expect(juridisk.blocks.map((it) => it.number)).toEqual([905]);
+    expect(teknisk.assignees.map((it) => it.login)).toEqual(["chsko"]);
+    expect(gammel).toMatchObject({ number: 907, type: null });
+  });
+
+  it("grupperer etter type med fag først og de umigrerte sist", async () => {
+    const grupper = groupAvklaringer(await fetchAvklaringer(transport));
+
+    expect(grupper.map((it) => it.type)).toEqual(["fag", "juridisk", "teknisk", null]);
+  });
+
+  it("viser avklaringstypen på noden i grafen", () => {
+    const issue: Issue = {
+      repository: "navikt/sas-issues",
+      number: 1,
+      title: "Avklare: noe",
+      url: "",
+      state: "OPEN",
+      closedAt: null,
+      body: "",
+      assignees: [],
+      labels: ["avklaring:design", "epic:eksempel"],
+      openBlockerCount: 0,
+      blockedBy: [],
+    };
+
+    const [ticket] = buildEpicGraph("eksempel", [issue]).tickets;
+    expect(ticket).toMatchObject({ avklaring: "design", status: "mangler-avklaring" });
   });
 });

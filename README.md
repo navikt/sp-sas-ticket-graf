@@ -4,7 +4,7 @@ Viser specer og tickets i [`navikt/sas-issues`](https://github.com/navikt/sas-is
 
 ## Hva appen gjør
 
-- **Forsiden** viser alle epicene med status for ticketene. Ferdige epicer ligger i en egen seksjon.
+- **Forsiden** viser alle epicene med status for ticketene. Ferdige epicer ligger i en egen seksjon. Øverst står de åpne avklaringene, gruppert etter hvilket fagområde som må svare, med ticketene hver av dem blokkerer.
 - **En epic** vises som en graf over ticketene, med piler for avhengighetene og en boks per fase. Hver ticket er farget etter status og lenker til issuet på GitHub.
 - **Tidslinjen** viser når epicene ble levert.
 
@@ -34,14 +34,15 @@ pnpm dev:mock
 
 ## Slik leser appen issuene
 
-Appen følger konvensjonene i [`docs/agents/issue-tracker.md`](https://github.com/navikt/helse-sas-meta/blob/main/docs/agents/issue-tracker.md) i sas-meta: labelen `epic:<slug>` samler en epic, `spec-issue` markerer specen, og GitHubs «blocked by» gir avhengighetene. Linjene `**Fase:**` og `**Repo:**` i issue-teksten gir fase og repo, og navnene på fasene hentes fra `## Faser` i specen. Mangler fasene, deler appen epicen ved utrullingene.
+Appen følger konvensjonene i [`docs/agents/issue-tracker.md`](https://github.com/navikt/helse-sas-meta/blob/main/docs/agents/issue-tracker.md) i sas-meta: labelen `epic:<slug>` samler en epic, `spec-issue` markerer specen, og GitHubs «blocked by» gir avhengighetene. En avklaring er et issue med labelen `avklaring:fag`, `avklaring:juridisk`, `avklaring:design` eller `avklaring:teknisk`, og blokkerer ticketene som venter på svaret. Issues med den gamle labelen `mangler-avklaring` vises som avklaringer uten type til de er migrert. Linjene `**Fase:**` og `**Repo:**` i issue-teksten gir fase og repo, og navnene på fasene hentes fra `## Faser` i specen. Mangler fasene, deler appen epicen ved utrullingene.
 
-| Status   | Regel                                         |
-| -------- | --------------------------------------------- |
-| Ferdig   | Issuet er lukket                              |
-| Pågår    | Åpent og tildelt noen                         |
-| Blokkert | Åpent, ikke tildelt og har åpne blokkeringer  |
-| Klar     | Åpent, ikke tildelt og uten åpne blokkeringer |
+| Status            | Regel                                                                 |
+| ----------------- | --------------------------------------------------------------------- |
+| Ferdig            | Issuet er lukket                                                      |
+| Mangler avklaring | Åpen avklaring, eller åpent med den gamle labelen `mangler-avklaring` |
+| Pågår             | Åpent og tildelt noen                                                 |
+| Blokkert          | Åpent, ikke tildelt og har åpne blokkeringer, også avklaringer        |
+| Klar              | Åpent, ikke tildelt og uten åpne blokkeringer                         |
 
 Detaljene står i `src/lib/tickets.ts`.
 
@@ -51,7 +52,7 @@ Appen kjører bare i prod-gcp, i namespacet `tbd`, på <https://sas-epics.ansatt
 
 `deploy.yml` tester, bygger imaget og deployer `deploy/prod.yml` ved push til `main`. Den kjører også hver onsdag, slik at imaget får nye sikkerhetsoppdateringer. Pull requests bygges og testes i `pull-requests.yml`. Dependabot oppdaterer avhengighetene, og `standard-dependabot-auto-merge.yml` merger alt unntatt major-oppdateringer av npm-pakker.
 
-GitHub gir tokenet 5 000 GraphQL-poeng i timen, og kvoten deles med alle andre tokens til samme bruker. Forsiden henter bare det den trenger for å telle statusene, og grafen henter høyst 20 blokkeringer per ticket (`MAX_BLOCKERS` i `src/lib/github.ts`). Har en ticket flere, logger appen en advarsel.
+GitHub gir tokenet 5 000 GraphQL-poeng i timen, og kvoten deles med alle andre tokens til samme bruker. Forsiden henter bare det den trenger for å telle statusene og liste de åpne avklaringene, og grafen henter høyst 20 blokkeringer per ticket (`MAX_BLOCKERS` i `src/lib/github.ts`). Har en ticket flere, logger appen en advarsel.
 
 Appen leser `GITHUB_TOKEN` fra Nais-secreten `sp-sas-ticket-graf`. Tokenet trenger bare lesetilgang til issuene i `navikt/sas-issues`. Opprett secreten for teamet `tbd` i prod-gcp i [Nais Console](https://console.nav.cloud.nais.io) før første deploy.
 
@@ -81,7 +82,7 @@ Første gang må du kanskje installere nettleseren med `pnpm exec playwright ins
 
 ## Testdata
 
-`fixtures/` inneholder svar fra GitHubs GraphQL-API. `epic-eksempel.json` er oppdiktet og dekker alle statusene, en ticket uten fase og blokkeringer fra andre epicer. De andre er øyeblikksbilder av ekte epicer.
+`fixtures/` inneholder svar fra GitHubs GraphQL-API. `epic-eksempel.json` er oppdiktet og dekker alle statusene, en ticket uten fase og blokkeringer fra andre epicer. `avklaringer.json` er oppdiktet og dekker hver gruppe på forsiden. De andre er øyeblikksbilder av ekte epicer.
 
 `e2e/screenshots.mjs` tar skjermbilder av alle sidene mot en kjørende server på port 3100. Bruk det når du justerer utseendet.
 

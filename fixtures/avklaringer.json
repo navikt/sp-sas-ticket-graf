@@ -1,0 +1,191 @@
+{
+  "repository": {
+    "issues": {
+      "pageInfo": {
+        "hasNextPage": false,
+        "endCursor": null
+      },
+      "nodes": [
+        {
+          "number": 951,
+          "title": "Avklare: Skal backfill omfatte perioder før 2020?",
+          "url": "https://github.com/navikt/sas-issues/issues/951",
+          "repository": {
+            "nameWithOwner": "navikt/sas-issues"
+          },
+          "assignees": {
+            "nodes": []
+          },
+          "labels": {
+            "nodes": [
+              {
+                "name": "avklaring:fag"
+              },
+              {
+                "name": "epic:eksempel"
+              }
+            ]
+          },
+          "blocking": {
+            "nodes": [
+              {
+                "number": 905,
+                "title": "Backfill av historikken",
+                "url": "https://github.com/navikt/sas-issues/issues/905",
+                "state": "OPEN",
+                "repository": {
+                  "nameWithOwner": "navikt/sas-issues"
+                },
+                "labels": {
+                  "nodes": [
+                    {
+                      "name": "spec-ticket"
+                    },
+                    {
+                      "name": "epic:eksempel"
+                    }
+                  ]
+                }
+              },
+              {
+                "number": 906,
+                "title": "Rulle ut og skru på togglen",
+                "url": "https://github.com/navikt/sas-issues/issues/906",
+                "state": "OPEN",
+                "repository": {
+                  "nameWithOwner": "navikt/sas-issues"
+                },
+                "labels": {
+                  "nodes": [
+                    {
+                      "name": "spec-ticket"
+                    },
+                    {
+                      "name": "epic:eksempel"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "number": 952,
+          "title": "Avklare: Hjemmel for å lagre historikken",
+          "url": "https://github.com/navikt/sas-issues/issues/952",
+          "repository": {
+            "nameWithOwner": "navikt/sas-issues"
+          },
+          "assignees": {
+            "nodes": []
+          },
+          "labels": {
+            "nodes": [
+              {
+                "name": "avklaring:juridisk"
+              }
+            ]
+          },
+          "blocking": {
+            "nodes": [
+              {
+                "number": 905,
+                "title": "Backfill av historikken",
+                "url": "https://github.com/navikt/sas-issues/issues/905",
+                "state": "OPEN",
+                "repository": {
+                  "nameWithOwner": "navikt/sas-issues"
+                },
+                "labels": {
+                  "nodes": [
+                    {
+                      "name": "spec-ticket"
+                    },
+                    {
+                      "name": "epic:eksempel"
+                    }
+                  ]
+                }
+              },
+              {
+                "number": 901,
+                "title": "Skjelett for sp-eksempel",
+                "url": "https://github.com/navikt/sas-issues/issues/901",
+                "state": "CLOSED",
+                "repository": {
+                  "nameWithOwner": "navikt/sas-issues"
+                },
+                "labels": {
+                  "nodes": [
+                    {
+                      "name": "spec-ticket"
+                    },
+                    {
+                      "name": "epic:eksempel"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "number": 953,
+          "title": "Avklare: Hvilken database skal sp-eksempel bruke?",
+          "url": "https://github.com/navikt/sas-issues/issues/953",
+          "repository": {
+            "nameWithOwner": "navikt/sas-issues"
+          },
+          "assignees": {
+            "nodes": [
+              {
+                "login": "chsko",
+                "avatarUrl": null
+              }
+            ]
+          },
+          "labels": {
+            "nodes": [
+              {
+                "name": "avklaring:teknisk"
+              },
+              {
+                "name": "epic:eksempel"
+              }
+            ]
+          },
+          "blocking": {
+            "nodes": []
+          }
+        },
+        {
+          "number": 907,
+          "title": "Rydde i gammel kode",
+          "url": "https://github.com/navikt/sas-issues/issues/907",
+          "repository": {
+            "nameWithOwner": "navikt/sas-issues"
+          },
+          "assignees": {
+            "nodes": []
+          },
+          "labels": {
+            "nodes": [
+              {
+                "name": "spec-ticket"
+              },
+              {
+                "name": "epic:eksempel"
+              },
+              {
+                "name": "mangler-avklaring"
+              }
+            ]
+          },
+          "blocking": {
+            "nodes": []
+          }
+        }
+      ]
+    }
+  }
+}

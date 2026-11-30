@@ -2,6 +2,7 @@ import "server-only";
 
 import { TtlCache } from "./cache";
 import {
+  AVKLARINGER_QUERY,
   EPIC_ISSUES_QUERY,
   EPIC_SUMMARY_QUERY,
   EPICS_QUERY,
@@ -9,6 +10,7 @@ import {
   type EpicSummaryResponse,
   type Transport,
 } from "./github";
+import avklaringer from "../../fixtures/avklaringer.json";
 import epics from "../../fixtures/epics.json";
 import avklareRettighetskategori from "../../fixtures/epic-avklare-rettighetskategori.json";
 import eksempel from "../../fixtures/epic-eksempel.json";
@@ -53,6 +55,7 @@ export function transport(): Transport {
 
 const fixtureTransport: Transport = async <T>(query: string, variables: Record<string, unknown>) => {
   if (query === EPICS_QUERY) return epics as T;
+  if (query === AVKLARINGER_QUERY) return avklaringer as T;
   const epic = epicFixtures[String(variables.label)] ?? emptyEpic;
   if (query === EPIC_ISSUES_QUERY) return epic as T;
   if (query === EPIC_SUMMARY_QUERY) return toSummary(epic) as T;

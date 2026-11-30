@@ -7,6 +7,10 @@ export const STATUSES: readonly Status[] = ["ferdig", "mangler-avklaring", "påg
 export const EPIC_PREFIX = "epic:";
 export const SPEC_LABEL = "spec-issue";
 export const MANGLER_AVKLARING_LABEL = "mangler-avklaring";
+export const AVKLARING_PREFIX = "avklaring:";
+export const AVKLARINGSTYPER = ["fag", "juridisk", "design", "teknisk"] as const;
+
+export type Avklaringstype = (typeof AVKLARINGSTYPER)[number];
 
 export interface Assignee {
   login: string;
@@ -46,6 +50,7 @@ export interface Ticket {
   assignees: Assignee[];
   external: boolean;
   epic: string | null;
+  avklaring: Avklaringstype | null;
 }
 
 export interface Dependency {
@@ -78,6 +83,11 @@ export function epicOf(labels: string[]): string | null {
   return label ? label.slice(EPIC_PREFIX.length) : null;
 }
 
+export function avklaringstypeOf(labels: string[]): Avklaringstype | null {
+  const types = labels.map((it) => it.startsWith(AVKLARING_PREFIX) && it.slice(AVKLARING_PREFIX.length));
+  return AVKLARINGSTYPER.find((it) => types.includes(it)) ?? null;
+}
+
 export function deriveStatus(issue: {
   state: Issue["state"];
   labels: string[];
@@ -85,7 +95,7 @@ export function deriveStatus(issue: {
   openBlockerCount: number;
 }): Status {
   if (issue.state === "CLOSED") return "ferdig";
-  if (issue.labels.includes(MANGLER_AVKLARING_LABEL)) return "mangler-avklaring";
+  if (issue.labels.includes(MANGLER_AVKLARING_LABEL) || avklaringstypeOf(issue.labels)) return "mangler-avklaring";
   if (issue.assigneeCount > 0) return "pågår";
   if (issue.openBlockerCount > 0) return "blokkert";
   return "klar";
@@ -159,6 +169,7 @@ export function buildEpicGraph(epic: string, epicIssues: Issue[]): EpicGraph {
       assignees: issue.assignees,
       external: false,
       epic,
+      avklaring: avklaringstypeOf(issue.labels),
     });
   }
 
@@ -180,6 +191,7 @@ export function buildEpicGraph(epic: string, epicIssues: Issue[]): EpicGraph {
           assignees: blocker.assignees,
           external: true,
           epic: epicOf(blocker.labels),
+          avklaring: avklaringstypeOf(blocker.labels),
         });
       }
       dependencies.push({ id: `${id}->${blocked}`, blocker: id, blocked });

@@ -15,6 +15,7 @@ function ticket(number: number, fase: string): Ticket {
     repos: [],
     assignees: [],
     external: false,
+    avklaring: null,
     epic: "eksempel",
   };
 }

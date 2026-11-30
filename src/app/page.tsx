@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { Avklaringer } from "@/components/Avklaringer";
 import { ErrorPanel } from "@/components/ErrorPanel";
 import { Progress } from "@/components/Progress";
-import { loadEpicSummary, loadEpics } from "@/lib/data";
+import type { Avklaring } from "@/lib/avklaringer";
+import { loadAvklaringer, loadEpicSummary, loadEpics } from "@/lib/data";
 import { epicTitle } from "@/lib/format";
 import { statusStyle } from "@/lib/status-style";
 import { type Epic, isEpicDone, type Status, STATUSES } from "@/lib/tickets";
@@ -12,11 +14,13 @@ type EpicOverview = { epic: Epic; counts: Record<Status, number> };
 
 export default async function Home() {
   let overview: EpicOverview[];
+  let avklaringer: Avklaring[];
   try {
     const epics = await loadEpics();
-    overview = await Promise.all(
-      epics.map(async (epic) => ({ epic, counts: (await loadEpicSummary(epic.slug)).counts })),
-    );
+    [overview, avklaringer] = await Promise.all([
+      Promise.all(epics.map(async (epic) => ({ epic, counts: (await loadEpicSummary(epic.slug)).counts }))),
+      loadAvklaringer(),
+    ]);
   } catch (error) {
     return <ErrorPanel error={error} />;
   }
@@ -33,6 +37,8 @@ export default async function Home() {
       <Link href="/tidslinje" className="mt-2 inline-block font-medium text-blue-700 underline hover:text-blue-900">
         Se tidslinjen
       </Link>
+
+      <Avklaringer avklaringer={avklaringer} />
 
       {overview.length === 0 ? (
         <p className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-500">

@@ -8,6 +8,20 @@ test("forsiden lister epicene med framdrift", async ({ page }) => {
   await expect(cards.filter({ hasText: "Avklare rettighetskategori" })).toContainText("12/14");
 });
 
+test("forsiden viser utestående avklaringer gruppert etter type", async ({ page }) => {
+  await page.goto("/");
+
+  const grupper = page.getByTestId("avklaringer").getByTestId("avklaringsgruppe");
+  await expect(grupper).toHaveCount(4);
+  await expect(grupper.nth(0)).toHaveAttribute("data-type", "fag");
+  await expect(grupper.nth(3)).toHaveAttribute("data-type", "ikke-migrert");
+
+  const fag = page.locator('[data-testid="avklaring"][data-number="951"]');
+  await expect(fag).toContainText("Skal backfill omfatte perioder før 2020?");
+  await expect(fag.getByRole("link", { name: "Eksempel" })).toHaveAttribute("href", "/eksempel");
+  await expect(fag.getByTestId("blokkerer")).toHaveText("Blokkerer #905, #906");
+});
+
 test("forsiden skjuler ferdige epicer til du åpner dem", async ({ page }) => {
   await page.goto("/");
 

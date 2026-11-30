@@ -16,6 +16,7 @@ import {
 import Link from "next/link";
 import type { FaseNode, FlowNode, TicketNode } from "@/lib/flow";
 import { statusStyle } from "@/lib/status-style";
+import { AvklaringChip } from "./AvklaringChip";
 import { Avatar } from "./Avatar";
 import { IssueTitle } from "./IssueTitle";
 import { StatusBadge } from "./StatusBadge";
@@ -43,6 +44,7 @@ function TicketCard({ data }: NodeProps<TicketNode>) {
       <div className="flex items-center justify-between gap-2">
         <span className="flex min-w-0 items-center gap-1.5">
           <span className="font-mono text-xs font-medium text-slate-500">#{ticket.number}</span>
+          {ticket.avklaring && <AvklaringChip type={ticket.avklaring} />}
           {closesPhase && (
             <span
               data-testid="closes-phase"

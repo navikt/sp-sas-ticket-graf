@@ -1,14 +1,21 @@
+import type { Avklaring } from "./avklaringer";
 import {
+  AVKLARING_PREFIX,
+  AVKLARINGSTYPER,
+  avklaringstypeOf,
   countStatuses,
   deriveStatus,
   EPIC_PREFIX,
+  epicOf,
   isEpicDone,
+  MANGLER_AVKLARING_LABEL,
   SPEC_LABEL,
   type Assignee,
   type Blocker,
   type Epic,
   type Issue,
   type Status,
+  ticketId,
 } from "./tickets";
 
 export const OWNER = "navikt";
@@ -126,6 +133,56 @@ export const EPIC_SUMMARY_QUERY = /* GraphQL */ `
   }
 `;
 
+export const AVKLARING_LABELS = [...AVKLARINGSTYPER.map((it) => `${AVKLARING_PREFIX}${it}`), MANGLER_AVKLARING_LABEL];
+
+export const AVKLARINGER_QUERY = /* GraphQL */ `
+  query Avklaringer($owner: String!, $name: String!, $labels: [String!], $cursor: String) {
+    repository(owner: $owner, name: $name) {
+      issues(first: 100, after: $cursor, labels: $labels, states: [OPEN]) {
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
+        nodes {
+          number
+          title
+          url
+          repository {
+            nameWithOwner
+          }
+          assignees(first: 10) {
+            nodes {
+              login
+              avatarUrl
+            }
+          }
+          labels(first: 20) {
+            nodes {
+              name
+            }
+          }
+          blocking(first: ${MAX_BLOCKERS}) {
+            nodes {
+              number
+              title
+              url
+              state
+              repository {
+                nameWithOwner
+              }
+              labels(first: 20) {
+                nodes {
+                  name
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
 interface Nodes<T> {
   nodes: T[];
 }
@@ -159,6 +216,10 @@ interface SummaryNode {
   issueDependenciesSummary: { blockedBy: number };
 }
 
+interface AvklaringNode extends Omit<IssueFields, "state" | "closedAt"> {
+  blocking: Nodes<Omit<IssueFields, "assignees" | "closedAt">>;
+}
+
 interface Page<T> {
   repository: {
     issues: Nodes<T> & { pageInfo: { hasNextPage: boolean; endCursor: string | null } };
@@ -171,6 +232,7 @@ export interface EpicsResponse {
 
 export type EpicIssuesResponse = Page<IssueNode>;
 export type EpicSummaryResponse = Page<SummaryNode>;
+export type AvklaringerResponse = Page<AvklaringNode>;
 
 export interface EpicSummary {
   counts: Record<Status, number>;
@@ -186,12 +248,12 @@ export async function fetchEpics(transport: Transport): Promise<Epic[]> {
 }
 
 export async function fetchEpicIssues(transport: Transport, epic: string): Promise<Issue[]> {
-  const nodes = await fetchAllPages<IssueNode>(transport, EPIC_ISSUES_QUERY, epic);
+  const nodes = await fetchAllPages<IssueNode>(transport, EPIC_ISSUES_QUERY, epicVariables(epic));
   return nodes.map(toIssue);
 }
 
 export async function fetchEpicSummary(transport: Transport, epic: string): Promise<EpicSummary> {
-  const nodes = await fetchAllPages<SummaryNode>(transport, EPIC_SUMMARY_QUERY, epic);
+  const nodes = await fetchAllPages<SummaryNode>(transport, EPIC_SUMMARY_QUERY, epicVariables(epic));
   const issues = nodes.filter((it) => !it.labels.nodes.some((label) => label.name === SPEC_LABEL));
   const counts = countStatuses(
     issues.map((it) =>
@@ -213,16 +275,40 @@ export async function fetchEpicSummary(transport: Transport, epic: string): Prom
   return { counts, deliveredAt };
 }
 
-async function fetchAllPages<T>(transport: Transport, query: string, epic: string): Promise<T[]> {
+export async function fetchAvklaringer(transport: Transport): Promise<Avklaring[]> {
+  const nodes = await fetchAllPages<AvklaringNode>(transport, AVKLARINGER_QUERY, { labels: AVKLARING_LABELS });
+  return nodes.map((node) => {
+    const labels = node.labels.nodes.map((it) => it.name);
+    return {
+      id: ticketId(node.repository.nameWithOwner, node.number),
+      number: node.number,
+      title: node.title,
+      url: node.url,
+      type: avklaringstypeOf(labels),
+      epic: epicOf(labels),
+      assignees: node.assignees.nodes.map((it): Assignee => ({ login: it.login, avatarUrl: it.avatarUrl || null })),
+      blocks: node.blocking.nodes
+        .filter((it) => it.state === "OPEN")
+        .map((it) => ({
+          id: ticketId(it.repository.nameWithOwner, it.number),
+          number: it.number,
+          title: it.title,
+          url: it.url,
+          epic: epicOf(it.labels.nodes.map((label) => label.name)),
+        })),
+    };
+  });
+}
+
+function epicVariables(epic: string) {
+  return { label: `${EPIC_PREFIX}${epic}` };
+}
+
+async function fetchAllPages<T>(transport: Transport, query: string, variables: Record<string, unknown>): Promise<T[]> {
   const nodes: T[] = [];
   let cursor: string | null = null;
   do {
-    const data: Page<T> = await transport<Page<T>>(query, {
-      owner: OWNER,
-      name: REPO,
-      label: `${EPIC_PREFIX}${epic}`,
-      cursor,
-    });
+    const data: Page<T> = await transport<Page<T>>(query, { owner: OWNER, name: REPO, ...variables, cursor });
     const page = data.repository.issues;
     nodes.push(...page.nodes);
     cursor = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;

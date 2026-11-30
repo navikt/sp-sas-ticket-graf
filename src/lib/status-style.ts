@@ -1,4 +1,4 @@
-import type { Status } from "./tickets";
+import type { Avklaringstype, Status } from "./tickets";
 
 interface StatusStyle {
   label: string;
@@ -23,7 +23,7 @@ export const statusStyle: Record<Status, StatusStyle> = {
   },
   "mangler-avklaring": {
     label: "Mangler avklaring",
-    description: "Åpent med labelen mangler-avklaring",
+    description: "Åpen avklaring, eller åpent med den gamle labelen mangler-avklaring",
     card: "border-rose-300 bg-white",
     accent: "bg-rose-500",
     badge: "bg-rose-50 text-rose-700 ring-rose-600/20",
@@ -51,11 +51,18 @@ export const statusStyle: Record<Status, StatusStyle> = {
   },
   blokkert: {
     label: "Blokkert",
-    description: "Venter på åpne blokkeringer",
+    description: "Venter på åpne blokkeringer, også avklaringer",
     card: "border-dashed border-slate-300 bg-slate-50",
     accent: "bg-slate-300",
     badge: "bg-slate-100 text-slate-600 ring-slate-500/20",
     dot: "bg-slate-400",
     color: "#94a3b8",
   },
+};
+
+export const avklaringStyle: Record<Avklaringstype, { label: string; chip: string }> = {
+  fag: { label: "Fag", chip: "bg-violet-50 text-violet-700 ring-violet-600/20" },
+  juridisk: { label: "Juridisk", chip: "bg-amber-50 text-amber-800 ring-amber-600/25" },
+  design: { label: "Design", chip: "bg-pink-50 text-pink-700 ring-pink-600/20" },
+  teknisk: { label: "Teknisk", chip: "bg-cyan-50 text-cyan-800 ring-cyan-600/20" },
 };
