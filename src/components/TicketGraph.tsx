@@ -8,12 +8,15 @@ import {
   Controls,
   Handle,
   MiniMap,
+  Panel,
   Position,
   ReactFlow,
+  useReactFlow,
   type Edge,
   type NodeProps,
 } from "@xyflow/react";
 import Link from "next/link";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import type { FaseNode, FlowNode, TicketNode } from "@/lib/flow";
 import { statusStyle } from "@/lib/status-style";
 import { AvklaringChip } from "./AvklaringChip";
@@ -164,37 +167,91 @@ function FlagIcon() {
   );
 }
 
+function FullscreenButton({ target }: { target: RefObject<HTMLDivElement | null> }) {
+  const { fitView } = useReactFlow();
+  const [fullscreen, setFullscreen] = useState(false);
+
+  useEffect(() => {
+    const onChange = () => {
+      setFullscreen(document.fullscreenElement === target.current);
+      // Vent til nettleseren har endret størrelsen på grafen før den tilpasses skjermen.
+      requestAnimationFrame(() => fitView({ padding: 0.08 }));
+    };
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, [fitView, target]);
+
+  const toggle = () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void target.current?.requestFullscreen();
+  };
+  const label = fullscreen ? "Avslutt fullskjerm" : "Vis i fullskjerm";
+
+  return (
+    <Panel position="top-right">
+      <button
+        type="button"
+        onClick={toggle}
+        aria-pressed={fullscreen}
+        title={label}
+        data-testid="fullskjerm"
+        className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 shadow-sm hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-blue-600"
+      >
+        <FullscreenIcon exit={fullscreen} />
+        {label}
+      </button>
+    </Panel>
+  );
+}
+
+function FullscreenIcon({ exit }: { exit: boolean }) {
+  return (
+    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+      {exit ? (
+        <path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" strokeLinecap="round" strokeLinejoin="round" />
+      ) : (
+        <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" strokeLinecap="round" strokeLinejoin="round" />
+      )}
+    </svg>
+  );
+}
+
 const nodeTypes = { ticket: TicketCard, fase: FaseGroup };
 
 export function TicketGraph({ nodes, edges }: { nodes: FlowNode[]; edges: Edge[] }) {
+  const container = useRef<HTMLDivElement>(null);
+
   return (
-    <ReactFlow
-      nodes={nodes}
-      edges={edges}
-      nodeTypes={nodeTypes}
-      nodesDraggable={false}
-      nodesConnectable={false}
-      elementsSelectable={false}
-      fitView
-      fitViewOptions={{ padding: 0.08 }}
-      minZoom={0.2}
-      maxZoom={1.75}
-      forceColorMode="light"
-    >
-      <Background variant={BackgroundVariant.Dots} gap={20} size={1.2} color="#cbd5e1" />
-      <Controls showInteractive={false} position="bottom-left" />
-      <MiniMap
-        pannable
-        zoomable
-        position="bottom-right"
-        className="!rounded-xl !border !border-slate-200 !shadow-sm"
-        style={{ width: 168, height: 108 }}
-        maskColor="rgba(241,245,249,0.7)"
-        nodeBorderRadius={8}
-        nodeColor={(node) =>
-          node.type === "ticket" ? statusStyle[(node as TicketNode).data.ticket.status].color : "#f1f5f9"
-        }
-      />
-    </ReactFlow>
+    <div ref={container} className="h-full w-full bg-slate-50">
+      <ReactFlow
+        nodes={nodes}
+        edges={edges}
+        nodeTypes={nodeTypes}
+        nodesDraggable={false}
+        nodesConnectable={false}
+        elementsSelectable={false}
+        fitView
+        fitViewOptions={{ padding: 0.08 }}
+        minZoom={0.2}
+        maxZoom={1.75}
+        forceColorMode="light"
+      >
+        <Background variant={BackgroundVariant.Dots} gap={20} size={1.2} color="#cbd5e1" />
+        <Controls showInteractive={false} position="bottom-left" />
+        <MiniMap
+          pannable
+          zoomable
+          position="bottom-right"
+          className="!rounded-xl !border !border-slate-200 !shadow-sm"
+          style={{ width: 168, height: 108 }}
+          maskColor="rgba(241,245,249,0.7)"
+          nodeBorderRadius={8}
+          nodeColor={(node) =>
+            node.type === "ticket" ? statusStyle[(node as TicketNode).data.ticket.status].color : "#f1f5f9"
+          }
+        />
+        <FullscreenButton target={container} />
+      </ReactFlow>
+    </div>
   );
 }

@@ -157,3 +157,22 @@ test("knappen nede til høyre henter dataene på nytt", async ({ page }) => {
   await expect(refresh).toBeEnabled();
   await expect(page.getByTestId("progress-label")).toHaveText("2 av 7 ferdig");
 });
+
+test("viser grafen i fullskjerm og går tilbake", async ({ page }) => {
+  await page.goto("/eksempel");
+
+  const graph = page.getByRole("region", { name: "Avhengighetsgraf" });
+  const knapp = graph.getByTestId("fullskjerm");
+  await expect(knapp).toHaveAccessibleName("Vis i fullskjerm");
+
+  await knapp.click();
+  await expect(knapp).toHaveAccessibleName("Avslutt fullskjerm");
+  await expect(knapp).toHaveAttribute("aria-pressed", "true");
+  expect(await page.evaluate(() => document.fullscreenElement?.contains(document.querySelector(".react-flow")))).toBe(
+    true,
+  );
+
+  await knapp.click();
+  await expect(knapp).toHaveAccessibleName("Vis i fullskjerm");
+  expect(await page.evaluate(() => document.fullscreenElement)).toBeNull();
+});
