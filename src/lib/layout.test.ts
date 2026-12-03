@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { layoutGraph, TICKET_HEIGHT, TICKET_WIDTH, type GraphLayout } from "./layout";
 import type { Phase } from "./phases";
-import { countStatuses, type Dependency, type EpicGraph, type Ticket } from "./tickets";
+import { fetchEpicIssues, type Transport } from "./github";
+import { buildEpicGraph, countStatuses, type Dependency, type EpicGraph, type Ticket } from "./tickets";
+import avklare from "../../fixtures/epic-avklare-rettighetskategori.json";
 
 function ticket(number: number, fase: string): Ticket {
   return {
@@ -109,6 +111,19 @@ describe("layoutGraph", () => {
         const [a, b] = [fases[i], fases[j]];
         const separate = a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y;
         expect(separate).toBe(true);
+      }
+    }
+  });
+
+  it("legger senere faser under eller til høyre for tidligere faser", async () => {
+    const transport: Transport = async <T>() => avklare as T;
+    const graph = buildEpicGraph("avklare-rettighetskategori", await fetchEpicIssues(transport, "avklare-rettighetskategori"));
+    const { fases } = await layoutGraph(graph);
+    const order = graph.phases.map((it) => it.key);
+
+    for (const a of fases) {
+      for (const b of fases.filter((it) => order.indexOf(it.fase) > order.indexOf(a.fase))) {
+        expect(b.x >= a.x + a.width || b.y >= a.y + a.height, `fase ${b.fase} etter fase ${a.fase}`).toBe(true);
       }
     }
   });
