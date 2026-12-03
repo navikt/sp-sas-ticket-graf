@@ -40,7 +40,7 @@ function dependency(blocker: Ticket, blocked: Ticket): Dependency {
 }
 
 function graphOf(tickets: Ticket[], dependencies: Dependency[]): EpicGraph {
-  const keys = [...new Set(tickets.map((it) => it.fase!))];
+  const keys = [...new Set(tickets.flatMap((it) => (it.fase ? [it.fase] : [])))];
   return {
     epic: "eksempel",
     spec: null,
@@ -111,6 +111,22 @@ describe("layoutGraph", () => {
         expect(separate).toBe(true);
       }
     }
+  });
+
+  it("fordeler uavhengige tickets uten fase over flere kolonner", async () => {
+    const utenFase = [40, 41, 42, 43, 44, 45, 46].map((it) => ({ ...ticket(it, "x"), fase: null }));
+    const koblet = [50, 51].map((it) => ({ ...ticket(it, "x"), fase: null }));
+    const alle = [...tickets, ...utenFase, ...koblet];
+    const layout = await layoutGraph(graphOf(alle, [...dependencies, dependency(koblet[0], koblet[1])]));
+    const ids = new Set(utenFase.map((it) => it.id));
+    const columns = Map.groupBy(
+      layout.tickets.filter((it) => ids.has(it.ticket.id)),
+      (it) => Math.round(it.x),
+    );
+
+    expect(layout.tickets.filter((it) => ids.has(it.ticket.id)).every((it) => it.parent === null)).toBe(true);
+    expect(columns.size).toBe(3);
+    expect(Math.max(...[...columns.values()].map((it) => it.length))).toBeLessThanOrEqual(5);
   });
 
   it("legger én uavhengig ticket alene uten ekstra kolonner", async () => {

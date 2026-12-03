@@ -33,11 +33,15 @@ export function faseGroupId(fase: string): string {
   return `fase:${fase}`;
 }
 
+// Tickets uten fase legges i en usynlig gruppe, slik at rutenettet deres ikke deler lag med fasene.
+const UTEN_FASE_ID = "uten-fase";
+
 // ELK legger tickets uten avhengigheter i samme lag, og en fase med mange slike blir en lang kolonne.
+// Det samme gjelder tickets uten fase (fase = null).
 // Usynlige kanter mellom dem gir rader i et rutenett. Kantene brukes bare til layouten og tegnes ikke.
-function gridEdges(graph: EpicGraph, fase: string): ElkExtendedEdge[] {
+function gridEdges(graph: EpicGraph, fase: string | null): ElkExtendedEdge[] {
   const connected = new Set(graph.dependencies.flatMap((it) => [it.blocker, it.blocked]));
-  const isolated = graph.tickets.filter((it) => it.fase === fase && !connected.has(it.id));
+  const isolated = graph.tickets.filter((it) => (it.fase ?? null) === fase && !connected.has(it.id));
   const columns = Math.ceil(Math.sqrt(isolated.length));
   return isolated.flatMap((ticket, index) => {
     const next = isolated[index + 1];
@@ -74,7 +78,15 @@ export async function layoutGraph(graph: EpicGraph): Promise<GraphLayout> {
           children: graph.tickets.filter((it) => it.fase === fase).map(ticketNode),
         }),
       ),
-      ...graph.tickets.filter((it) => !it.fase).map(ticketNode),
+      ...(graph.tickets.some((it) => !it.fase)
+        ? [
+            {
+              id: UTEN_FASE_ID,
+              layoutOptions: { "elk.padding": "[top=0,left=0,bottom=0,right=0]" },
+              children: graph.tickets.filter((it) => !it.fase).map(ticketNode),
+            },
+          ]
+        : []),
     ],
     edges: [
       ...graph.dependencies.map((it) => ({
@@ -82,7 +94,7 @@ export async function layoutGraph(graph: EpicGraph): Promise<GraphLayout> {
         sources: [it.blocker],
         targets: [it.blocked],
       })),
-      ...fases.flatMap((fase) => gridEdges(graph, fase)),
+      ...[...fases, null].flatMap((fase) => gridEdges(graph, fase)),
     ],
   };
 
@@ -92,9 +104,15 @@ export async function layoutGraph(graph: EpicGraph): Promise<GraphLayout> {
   const positionedTickets: PositionedTicket[] = [];
 
   for (const child of result.children ?? []) {
-    const ticket = byId.get(child.id);
-    if (ticket) {
-      positionedTickets.push({ ticket, x: child.x ?? 0, y: child.y ?? 0, parent: null });
+    if (child.id === UTEN_FASE_ID) {
+      for (const grandchild of child.children ?? []) {
+        positionedTickets.push({
+          ticket: byId.get(grandchild.id)!,
+          x: (child.x ?? 0) + (grandchild.x ?? 0),
+          y: (child.y ?? 0) + (grandchild.y ?? 0),
+          parent: null,
+        });
+      }
       continue;
     }
     positionedFases.push({
