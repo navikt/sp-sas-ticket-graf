@@ -115,7 +115,7 @@ describe("layoutGraph", () => {
     }
   });
 
-  it("legger senere faser under tidligere faser i samme kolonne", async () => {
+  it("legger senere faser under eller til høyre for tidligere faser", async () => {
     const transport: Transport = async <T>() => avklare as T;
     const graph = buildEpicGraph("avklare-rettighetskategori", await fetchEpicIssues(transport, "avklare-rettighetskategori"));
     const { fases } = await layoutGraph(graph);
@@ -123,10 +123,38 @@ describe("layoutGraph", () => {
 
     for (const a of fases) {
       for (const b of fases.filter((it) => order.indexOf(it.fase) > order.indexOf(a.fase))) {
-        const sameColumn = a.x < b.x + b.width && b.x < a.x + a.width;
-        if (sameColumn) expect(b.y, `fase ${b.fase} under fase ${a.fase}`).toBeGreaterThanOrEqual(a.y + a.height);
+        expect(b.x >= a.x + a.width || b.y >= a.y + a.height, `fase ${b.fase} etter fase ${a.fase}`).toBe(true);
       }
     }
+  });
+
+  describe("faser uten avhengigheter til andre faser", () => {
+    const loseFaser = ["4", "5", "6", "7", "8", "9", "10", "11", "12"];
+    const lose = loseFaser.flatMap((fase, index) => [ticket(100 + 2 * index, fase), ticket(101 + 2 * index, fase)]);
+    const intern = dependency(lose[0], lose[1]);
+
+    it("legges under eller til høyre for alle faser med avhengigheter", async () => {
+      const { fases } = await layoutGraph(graphOf([...tickets, ...lose], [...dependencies, intern]));
+      const koblede = fases.filter((it) => !loseFaser.includes(it.fase));
+
+      for (const los of fases.filter((it) => loseFaser.includes(it.fase))) {
+        for (const koblet of koblede) {
+          expect(los.x >= koblet.x + koblet.width || los.y >= koblet.y + koblet.height, `fase ${los.fase}`).toBe(true);
+        }
+      }
+    });
+
+    it("fordeles i et rutenett i nummerrekkefølge", async () => {
+      const { fases } = await layoutGraph(graphOf([...tickets, ...lose], [...dependencies, intern]));
+      const losePosisjoner = loseFaser.map((fase) => fases.find((it) => it.fase === fase)!);
+
+      expect(new Set(losePosisjoner.map((it) => Math.round(it.x))).size).toBeGreaterThan(1);
+      expect(new Set(losePosisjoner.map((it) => Math.round(it.y))).size).toBeGreaterThan(1);
+      for (let i = 1; i < losePosisjoner.length; i++) {
+        const [a, b] = [losePosisjoner[i - 1], losePosisjoner[i]];
+        expect(b.x >= a.x + a.width || b.y >= a.y + a.height, `fase ${b.fase} etter fase ${a.fase}`).toBe(true);
+      }
+    });
   });
 
   it("fordeler uavhengige tickets uten fase over flere kolonner", async () => {
