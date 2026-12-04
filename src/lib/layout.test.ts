@@ -115,7 +115,7 @@ describe("layoutGraph", () => {
     }
   });
 
-  it("legger senere faser under eller til høyre for tidligere faser", async () => {
+  it("legger senere faser under tidligere faser i samme kolonne", async () => {
     const transport: Transport = async <T>() => avklare as T;
     const graph = buildEpicGraph("avklare-rettighetskategori", await fetchEpicIssues(transport, "avklare-rettighetskategori"));
     const { fases } = await layoutGraph(graph);
@@ -123,7 +123,8 @@ describe("layoutGraph", () => {
 
     for (const a of fases) {
       for (const b of fases.filter((it) => order.indexOf(it.fase) > order.indexOf(a.fase))) {
-        expect(b.x >= a.x + a.width || b.y >= a.y + a.height, `fase ${b.fase} etter fase ${a.fase}`).toBe(true);
+        const sameColumn = a.x < b.x + b.width && b.x < a.x + a.width;
+        if (sameColumn) expect(b.y, `fase ${b.fase} under fase ${a.fase}`).toBeGreaterThanOrEqual(a.y + a.height);
       }
     }
   });

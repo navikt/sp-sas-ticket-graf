@@ -50,16 +50,6 @@ function gridEdges(graph: EpicGraph, fase: string | null): ElkExtendedEdge[] {
   });
 }
 
-// Uten avhengigheter mellom to faser kan ELK legge en senere fase til venstre for eller over en tidligere.
-// Usynlige kanter mellom fasene etter hverandre holder dem i rekkefølge fra venstre mot høyre.
-function phaseOrderEdges(fases: string[]): ElkExtendedEdge[] {
-  return fases.slice(1).map((fase, index) => ({
-    id: `fase-rekkefølge:${fases[index]}->${fase}`,
-    sources: [faseGroupId(fases[index])],
-    targets: [faseGroupId(fase)],
-  }));
-}
-
 export async function layoutGraph(graph: EpicGraph): Promise<GraphLayout> {
   const fases = graph.phases.map((it) => it.key);
   const ticketNode = (ticket: Ticket): ElkNode => ({
@@ -79,6 +69,8 @@ export async function layoutGraph(graph: EpicGraph): Promise<GraphLayout> {
       "elk.spacing.nodeNode": "28",
       "elk.layered.nodePlacement.strategy": "BRANDES_KOEPF",
       "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
+      // Faser i samme kolonne legges i nummerrekkefølge ovenfra og ned. Avhengighetene bestemmer fortsatt kolonnene.
+      "elk.layered.crossingMinimization.forceNodeModelOrder": "true",
     },
     children: [
       ...fases.map(
@@ -105,7 +97,6 @@ export async function layoutGraph(graph: EpicGraph): Promise<GraphLayout> {
         targets: [it.blocked],
       })),
       ...[...fases, null].flatMap((fase) => gridEdges(graph, fase)),
-      ...phaseOrderEdges(fases),
     ],
   };
 
