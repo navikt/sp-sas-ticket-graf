@@ -12,7 +12,7 @@ Svarene fra GitHub mellomlagres i 10 minutter. Knappen «Hent på nytt» henter 
 
 ## Integrasjoner
 
-- **Henter** issuer, labeler og avhengigheter fra GitHubs GraphQL-API, med et token som bare kan lese `navikt/sas-issues`.
+- **Henter** issuer, labeler og avhengigheter fra GitHubs GraphQL-API, med et token som bare kan lese issuene i `navikt/sas-issues` og `navikt/sykepenger-gjenstaende`.
 
 ## Kjøre lokalt
 
@@ -54,7 +54,7 @@ Appen kjører bare i prod-gcp, i namespacet `tbd`, på <https://sas-epics.ansatt
 
 GitHub gir tokenet 5 000 GraphQL-poeng i timen, og kvoten deles med alle andre tokens til samme bruker. Forsiden henter bare det den trenger for å telle statusene og liste de åpne avklaringene, og grafen henter høyst 20 blokkeringer per ticket (`MAX_BLOCKERS` i `src/lib/github.ts`). Har en ticket flere, logger appen en advarsel.
 
-Appen leser `GITHUB_TOKEN` fra Nais-secreten `sp-sas-ticket-graf`. Tokenet trenger bare lesetilgang til issuene i `navikt/sas-issues`. Opprett secreten for teamet `tbd` i prod-gcp i [Nais Console](https://console.nav.cloud.nais.io) før første deploy.
+Appen leser `GITHUB_TOKEN` fra Nais-secreten `sp-sas-ticket-graf`. Tokenet deles med [sykepenger-gjenstaende](https://github.com/navikt/sykepenger-gjenstaende), så det trenger lesetilgang til issuene i både `navikt/sas-issues` og `navikt/sykepenger-gjenstaende`. Opprett secreten for teamet `tbd` i prod-gcp i [Nais Console](https://console.nav.cloud.nais.io) før første deploy.
 
 ### Fornye tokenet
 
@@ -62,12 +62,12 @@ Tokenet utløper etter 90 dager og må fornyes før det. Neste fornyelse: **3. f
 
 1. Lag et nytt fine-grained token på GitHub under Settings → Developer settings → Fine-grained tokens:
    - Resource owner: `navikt`
-   - Repository access: bare `navikt/sas-issues`
+   - Repository access: bare `navikt/sas-issues` og `navikt/sykepenger-gjenstaende`
    - Permissions: Issues: Read-only
    - Expiration: 90 dager
 2. Vent til navikt har godkjent tokenet, hvis det kreves.
 3. Oppdater `GITHUB_TOKEN` i secreten `sp-sas-ticket-graf` for teamet `tbd` i prod-gcp i [Nais Console](https://console.nav.cloud.nais.io).
-4. Start podden på nytt slik at den leser det nye tokenet.
+4. Start poddene til begge appene på nytt slik at de leser det nye tokenet.
 5. Oppdater datoen for neste fornyelse i denne README-en.
 
 ## Tester
