@@ -61,10 +61,10 @@ Appen leser `GITHUB_TOKEN` fra Nais-secreten `sp-sas-ticket-graf`. Tokenet deles
 Tokenet utløper etter 90 dager og må fornyes før det. Neste fornyelse: **3. februar 2027**.
 
 1. Lag et nytt fine-grained token på GitHub under Settings → Developer settings → Fine-grained tokens:
-   - Resource owner: `navikt`
-   - Repository access: bare `navikt/sp-sas-issues` og `navikt/sp-gjenstaende`
-   - Permissions: Issues: Read-only
-   - Expiration: 90 dager
+    - Resource owner: `navikt`
+    - Repository access: bare `navikt/sp-sas-issues` og `navikt/sp-gjenstaende`
+    - Permissions: Issues: Read-only
+    - Expiration: 90 dager
 2. Vent til navikt har godkjent tokenet, hvis det kreves.
 3. Oppdater `GITHUB_TOKEN` i secreten `sp-sas-ticket-graf` for teamet `tbd` i prod-gcp i [Nais Console](https://console.nav.cloud.nais.io).
 4. Start poddene til begge appene på nytt slik at de leser det nye tokenet.

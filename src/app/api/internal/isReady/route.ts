@@ -1,5 +1,5 @@
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
 export function GET() {
-  return new Response("OK");
+    return new Response('OK');
 }
