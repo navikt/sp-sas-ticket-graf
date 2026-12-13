@@ -11,7 +11,10 @@
     "dev:mock": "GITHUB_MOCK=true next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "oxlint --report-unused-disable-directives",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "tsc": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test"
@@ -30,8 +33,8 @@
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "eslint": "^10.16.0",
-    "eslint-config-next": "^16.5.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
