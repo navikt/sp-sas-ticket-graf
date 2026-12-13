@@ -26,6 +26,8 @@ pnpm dev
 
 Åpne <http://localhost:3000>.
 
+Installer pre-commit-hooken med `pnpm run install-precommit-hooks`. Den retter og formaterer filene du committer, og kjører typesjekken.
+
 Uten token kan du kjøre mot faste testdata i `fixtures/`:
 
 ```sh
@@ -75,7 +77,7 @@ Tokenet utløper etter 90 dager og må fornyes før det. Neste fornyelse: **3. f
 ```sh
 pnpm test       # Vitest: statusregler, parsing, grafbygging og layout
 pnpm test:e2e   # Playwright mot testdataene, bygger og starter appen selv
-pnpm tsc && pnpm lint
+pnpm tsc && pnpm lint && pnpm format:check
 ```
 
 Første gang må du kanskje installere nettleseren med `pnpm exec playwright install chromium`.
