@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Sas Epics",
-  description: "Avhengigheter mellom ticketene i navikt/sas-issues",
+  description: "Avhengigheter mellom ticketene i navikt/sp-sas-issues",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -26,12 +26,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               Sas Epics
             </Link>
             <a
-              href="https://github.com/navikt/sas-issues/issues"
+              href="https://github.com/navikt/sp-sas-issues/issues"
               target="_blank"
               rel="noreferrer"
               className="text-sm text-slate-500 hover:text-blue-700 hover:underline"
             >
-              navikt/sas-issues
+              navikt/sp-sas-issues
             </a>
             <span aria-hidden className="text-sm text-slate-300">
               ·

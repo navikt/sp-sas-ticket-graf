@@ -263,9 +263,9 @@ describe("buildEpicGraph", () => {
     const graph = await eksempelGraph();
     expect(graph.dependencies).toHaveLength(9);
     expect(graph.dependencies).toContainEqual({
-      id: "navikt/sas-issues#38->navikt/sas-issues#906",
-      blocker: "navikt/sas-issues#38",
-      blocked: "navikt/sas-issues#906",
+      id: "navikt/sp-sas-issues#38->navikt/sp-sas-issues#906",
+      blocker: "navikt/sp-sas-issues#38",
+      blocked: "navikt/sp-sas-issues#906",
     });
   });
 
@@ -275,7 +275,7 @@ describe("buildEpicGraph", () => {
     expect(graph.spec).toEqual({
       number: 900,
       title: "Eksempel på en epic med alle statuser",
-      url: "https://github.com/navikt/sas-issues/issues/900",
+      url: "https://github.com/navikt/sp-sas-issues/issues/900",
     });
     expect(graph.tickets.map((it) => it.number)).not.toContain(900);
     expect(Object.values(graph.counts).reduce((sum, it) => sum + it, 0)).toBe(7);
@@ -283,7 +283,7 @@ describe("buildEpicGraph", () => {
 
   it("teller ikke en ekstern ticket to ganger når den blokkerer flere", () => {
     const blocker = {
-      repository: "navikt/sas-issues",
+      repository: "navikt/sp-sas-issues",
       number: 1,
       title: "Ekstern",
       url: "u",
@@ -361,7 +361,7 @@ describe("avklaringer", () => {
 
   it("viser avklaringstypen på noden i grafen", () => {
     const issue: Issue = {
-      repository: "navikt/sas-issues",
+      repository: "navikt/sp-sas-issues",
       number: 1,
       title: "Avklare: noe",
       url: "",

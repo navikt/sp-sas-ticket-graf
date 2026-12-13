@@ -72,7 +72,7 @@ describe("utledede faser", () => {
   });
 
   const issue = (number: number, title: string, blockers: number[] = []): Issue => ({
-    repository: "navikt/sas-issues",
+    repository: "navikt/sp-sas-issues",
     number,
     title,
     url: `u${number}`,
@@ -83,7 +83,7 @@ describe("utledede faser", () => {
     labels: ["epic:x"],
     openBlockerCount: blockers.length,
     blockedBy: blockers.map((it) => ({
-      repository: "navikt/sas-issues",
+      repository: "navikt/sp-sas-issues",
       number: it,
       title: "",
       url: `u${it}`,

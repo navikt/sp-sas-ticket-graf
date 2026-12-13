@@ -50,7 +50,7 @@ test("viser grafen for en epic med status, fase og lenke til issuet", async ({ p
   await expect(page.getByRole("heading", { name: "Eksempel på en epic med alle statuser" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Spec #900" })).toHaveAttribute(
     "href",
-    "https://github.com/navikt/sas-issues/issues/900",
+    "https://github.com/navikt/sp-sas-issues/issues/900",
   );
   await expect(page.getByTestId("progress-label")).toHaveText("2 av 7 ferdig");
   await expect(page.getByTestId("count-blokkert")).toContainText("2");
@@ -75,7 +75,7 @@ test("viser grafen for en epic med status, fase og lenke til issuet", async ({ p
   await expect(ferdig.getByTestId("closed-at")).toHaveText("✓ 2. okt. 2026");
   await expect(ferdig.getByRole("link", { name: "Skjelett for sp-eksempel" })).toHaveAttribute(
     "href",
-    "https://github.com/navikt/sas-issues/issues/901",
+    "https://github.com/navikt/sp-sas-issues/issues/901",
   );
 
   const popup = page.waitForEvent("popup");

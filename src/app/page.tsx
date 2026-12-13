@@ -42,7 +42,7 @@ export default async function Home() {
 
       {overview.length === 0 ? (
         <p className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-500">
-          Fant ingen labels som starter med <code>epic:</code> i navikt/sas-issues.
+          Fant ingen labels som starter med <code>epic:</code> i navikt/sp-sas-issues.
         </p>
       ) : (
         <>

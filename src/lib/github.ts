@@ -19,7 +19,7 @@ import {
 } from "./tickets";
 
 export const OWNER = "navikt";
-export const REPO = "sas-issues";
+export const REPO = "sp-sas-issues";
 
 export type Transport = <T>(query: string, variables: Record<string, unknown>) => Promise<T>;
 

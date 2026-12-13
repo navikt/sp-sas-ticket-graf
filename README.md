@@ -1,6 +1,6 @@
 # sp-sas-ticket-graf
 
-Viser specer og tickets i [`navikt/sas-issues`](https://github.com/navikt/sas-issues/issues) som grafer, slik at det er lett å se hva som er klart, hva som pågår, og hva som venter på noe annet.
+Viser specer og tickets i [`navikt/sp-sas-issues`](https://github.com/navikt/sp-sas-issues/issues) som grafer, slik at det er lett å se hva som er klart, hva som pågår, og hva som venter på noe annet.
 
 ## Hva appen gjør
 
@@ -12,11 +12,11 @@ Svarene fra GitHub mellomlagres i 10 minutter. Knappen «Hent på nytt» henter 
 
 ## Integrasjoner
 
-- **Henter** issuer, labeler og avhengigheter fra GitHubs GraphQL-API, med et token som bare kan lese issuene i `navikt/sas-issues` og `navikt/sp-gjenstaende`.
+- **Henter** issuer, labeler og avhengigheter fra GitHubs GraphQL-API, med et token som bare kan lese issuene i `navikt/sp-sas-issues` og `navikt/sp-gjenstaende`.
 
 ## Kjøre lokalt
 
-Appen trenger et GitHub-token med lesetilgang til `navikt/sas-issues`. Tokenet fra `gh` holder:
+Appen trenger et GitHub-token med lesetilgang til `navikt/sp-sas-issues`. Tokenet fra `gh` holder:
 
 ```sh
 pnpm install
@@ -54,7 +54,7 @@ Appen kjører bare i prod-gcp, i namespacet `tbd`, på <https://sas-epics.ansatt
 
 GitHub gir tokenet 5 000 GraphQL-poeng i timen, og kvoten deles med alle andre tokens til samme bruker. Forsiden henter bare det den trenger for å telle statusene og liste de åpne avklaringene, og grafen henter høyst 20 blokkeringer per ticket (`MAX_BLOCKERS` i `src/lib/github.ts`). Har en ticket flere, logger appen en advarsel.
 
-Appen leser `GITHUB_TOKEN` fra Nais-secreten `sp-sas-ticket-graf`. Tokenet deles med [sp-gjenstaende](https://github.com/navikt/sp-gjenstaende), så det trenger lesetilgang til issuene i både `navikt/sas-issues` og `navikt/sp-gjenstaende`. Opprett secreten for teamet `tbd` i prod-gcp i [Nais Console](https://console.nav.cloud.nais.io) før første deploy.
+Appen leser `GITHUB_TOKEN` fra Nais-secreten `sp-sas-ticket-graf`. Tokenet deles med [sp-gjenstaende](https://github.com/navikt/sp-gjenstaende), så det trenger lesetilgang til issuene i både `navikt/sp-sas-issues` og `navikt/sp-gjenstaende`. Opprett secreten for teamet `tbd` i prod-gcp i [Nais Console](https://console.nav.cloud.nais.io) før første deploy.
 
 ### Fornye tokenet
 
@@ -62,7 +62,7 @@ Tokenet utløper etter 90 dager og må fornyes før det. Neste fornyelse: **3. f
 
 1. Lag et nytt fine-grained token på GitHub under Settings → Developer settings → Fine-grained tokens:
    - Resource owner: `navikt`
-   - Repository access: bare `navikt/sas-issues` og `navikt/sp-gjenstaende`
+   - Repository access: bare `navikt/sp-sas-issues` og `navikt/sp-gjenstaende`
    - Permissions: Issues: Read-only
    - Expiration: 90 dager
 2. Vent til navikt har godkjent tokenet, hvis det kreves.

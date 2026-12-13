@@ -15,7 +15,7 @@ import { STATUSES } from "@/lib/tickets";
 
 export const dynamic = "force-dynamic";
 
-const ISSUES_URL = "https://github.com/navikt/sas-issues/issues";
+const ISSUES_URL = "https://github.com/navikt/sp-sas-issues/issues";
 
 export default async function EpicPage({ params }: { params: Promise<{ epic: string }> }) {
   const { epic } = await params;

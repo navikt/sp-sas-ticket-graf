@@ -9,12 +9,12 @@
         {
           "number": 101,
           "title": "Avklare rettighetskategori i sp-rettighetskategori",
-          "url": "https://github.com/navikt/sas-issues/issues/101",
+          "url": "https://github.com/navikt/sp-sas-issues/issues/101",
           "state": "OPEN",
           "closedAt": null,
           "body": "_Flyttet fra `docs/specs/avklare-rettighetskategori.md` i helse-sas-meta. Ticketene er sub-issues av dette issuet._\n",
           "repository": {
-            "nameWithOwner": "navikt/sas-issues"
+            "nameWithOwner": "navikt/sp-sas-issues"
           },
           "assignees": {
             "nodes": []
@@ -40,11 +40,11 @@
         {
           "number": 17,
           "title": "Skjelett for sp-rettighetskategori som svarer på behov",
-          "url": "https://github.com/navikt/sas-issues/issues/17",
+          "url": "https://github.com/navikt/sp-sas-issues/issues/17",
           "state": "CLOSED",
           "closedAt": "2026-11-04T19:05:46Z",
           "repository": {
-            "nameWithOwner": "navikt/sas-issues"
+            "nameWithOwner": "navikt/sp-sas-issues"
           },
           "assignees": {
             "nodes": []
@@ -71,11 +71,11 @@
         {
           "number": 18,
           "title": "Alle søknadstyper, kombinasjoner og idempotens i sp-rettighetskategori",
-          "url": "https://github.com/navikt/sas-issues/issues/18",
+          "url": "https://github.com/navikt/sp-sas-issues/issues/18",
           "state": "CLOSED",
           "closedAt": "2026-11-04T19:05:48Z",
           "repository": {
-            "nameWithOwner": "navikt/sas-issues"
+            "nameWithOwner": "navikt/sp-sas-issues"
           },
           "assignees": {
             "nodes": []
@@ -100,11 +100,11 @@
               {
                 "number": 17,
                 "title": "Skjelett for sp-rettighetskategori som svarer på behov",
-                "url": "https://github.com/navikt/sas-issues/issues/17",
+                "url": "https://github.com/navikt/sp-sas-issues/issues/17",
                 "state": "CLOSED",
                 "closedAt": "2026-11-04T19:05:46Z",
                 "repository": {
-                  "nameWithOwner": "navikt/sas-issues"
+                  "nameWithOwner": "navikt/sp-sas-issues"
                 },
                 "assignees": {
                   "nodes": []
@@ -129,11 +129,11 @@
         {
           "number": 19,
           "title": "Rettighetskategori-ID på alle vilkårsgrunnlag i Spleis",
-          "url": "https://github.com/navikt/sas-issues/issues/19",
+          "url": "https://github.com/navikt/sp-sas-issues/issues/19",
           "state": "CLOSED",
           "closedAt": "2026-11-04T19:05:50Z",
           "repository": {
-            "nameWithOwner": "navikt/sas-issues"
+            "nameWithOwner": "navikt/sp-sas-issues"
           },
           "assignees": {
             "nodes": []
@@ -160,11 +160,11 @@
         {
           "number": 20,
           "title": "`AvventerRettighetskategori` i Spleis bak toggle",
-          "url": "https://github.com/navikt/sas-issues/issues/20",
+          "url": "https://github.com/navikt/sp-sas-issues/issues/20",
           "state": "CLOSED",
           "closedAt": "2026-11-04T19:05:52Z",
           "repository": {
-            "nameWithOwner": "navikt/sas-issues"
+            "nameWithOwner": "navikt/sp-sas-issues"
           },
           "assignees": {
             "nodes": []
@@ -189,11 +189,11 @@
               {
                 "number": 19,
                 "title": "Rettighetskategori-ID på alle vilkårsgrunnlag i Spleis",
-                "url": "https://github.com/navikt/sas-issues/issues/19",
+                "url": "https://github.com/navikt/sp-sas-issues/issues/19",
                 "state": "CLOSED",
                 "closedAt": "2026-11-04T19:05:50Z",
                 "repository": {
-                  "nameWithOwner": "navikt/sas-issues"
+                  "nameWithOwner": "navikt/sp-sas-issues"
                 },
                 "assignees": {
                   "nodes": []
@@ -218,11 +218,11 @@
         {
           "number": 21,
           "title": "Rettighetskategori-ID i opptjeningsbehovet",
-          "url": "https://github.com/navikt/sas-issues/issues/21",
+          "url": "https://github.com/navikt/sp-sas-issues/issues/21",
           "state": "CLOSED",
           "closedAt": "2026-11-04T19:05:54Z",
           "repository": {
-            "nameWithOwner": "navikt/sas-issues"
+            "nameWithOwner": "navikt/sp-sas-issues"
           },
           "assignees": {
             "nodes": []
@@ -247,11 +247,11 @@
               {
                 "number": 22,
                 "title": "Rulle ut fase 1",
-                "url": "https://github.com/navikt/sas-issues/issues/22",
+                "url": "https://github.com/navikt/sp-sas-issues/issues/22",
                 "state": "CLOSED",
                 "closedAt": "2026-11-04T19:05:56Z",
                 "repository": {
-                  "nameWithOwner": "navikt/sas-issues"
+                  "nameWithOwner": "navikt/sp-sas-issues"
                 },
                 "assignees": {
                   "nodes": []
@@ -276,11 +276,11 @@
         {
           "number": 22,
           "title": "Rulle ut fase 1",
-          "url": "https://github.com/navikt/sas-issues/issues/22",
+          "url": "https://github.com/navikt/sp-sas-issues/issues/22",
           "state": "CLOSED",
           "closedAt": "2026-11-04T19:05:56Z",
           "repository": {
-            "nameWithOwner": "navikt/sas-issues"
+            "nameWithOwner": "navikt/sp-sas-issues"
           },
           "assignees": {
             "nodes": []
@@ -305,11 +305,11 @@
               {
                 "number": 29,
                 "title": "`AVVENTER_RETTIGHETSKATEGORI` i Spock og spammer",
-                "url": "https://github.com/navikt/sas-issues/issues/29",
+                "url": "https://github.com/navikt/sp-sas-issues/issues/29",
                 "state": "CLOSED",
                 "closedAt": "2026-11-04T19:06:07Z",
                 "repository": {
-                  "nameWithOwner": "navikt/sas-issues"
+                  "nameWithOwner": "navikt/sp-sas-issues"
                 },
                 "assignees": {
                   "nodes": []
@@ -331,11 +331,11 @@
               {
                 "number": 20,
                 "title": "`AvventerRettighetskategori` i Spleis bak toggle",
-                "url": "https://github.com/navikt/sas-issues/issues/20",
+                "url": "https://github.com/navikt/sp-sas-issues/issues/20",
                 "state": "CLOSED",
                 "closedAt": "2026-11-04T19:05:52Z",
                 "repository": {
-                  "nameWithOwner": "navikt/sas-issues"
+                  "nameWithOwner": "navikt/sp-sas-issues"
                 },
                 "assignees": {
                   "nodes": []
@@ -357,11 +357,11 @@
               {
                 "number": 18,
                 "title": "Alle søknadstyper, kombinasjoner og idempotens i sp-rettighetskategori",
-                "url": "https://github.com/navikt/sas-issues/issues/18",
+                "url": "https://github.com/navikt/sp-sas-issues/issues/18",
                 "state": "CLOSED",
                 "closedAt": "2026-11-04T19:05:48Z",
                 "repository": {
-                  "nameWithOwner": "navikt/sas-issues"
+                  "nameWithOwner": "navikt/sp-sas-issues"
                 },
                 "assignees": {
                   "nodes": []
@@ -386,11 +386,11 @@
         {
           "number": 23,
           "title": "Endepunkt for rettighetskategorier i spleis-api",
-          "url": "https://github.com/navikt/sas-issues/issues/23",
+          "url": "https://github.com/navikt/sp-sas-issues/issues/23",
           "state": "CLOSED",
           "closedAt": "2026-11-04T19:05:58Z",
           "repository": {
-            "nameWithOwner": "navikt/sas-issues"
+            "nameWithOwner": "navikt/sp-sas-issues"
           },
           "assignees": {
             "nodes": []
@@ -415,11 +415,11 @@
               {
                 "number": 19,
                 "title": "Rettighetskategori-ID på alle vilkårsgrunnlag i Spleis",
-                "url": "https://github.com/navikt/sas-issues/issues/19",
+                "url": "https://github.com/navikt/sp-sas-issues/issues/19",
                 "state": "CLOSED",
                 "closedAt": "2026-11-04T19:05:50Z",
                 "repository": {
-                  "nameWithOwner": "navikt/sas-issues"
+                  "nameWithOwner": "navikt/sp-sas-issues"
                 },
                 "assignees": {
                   "nodes": []
@@ -444,11 +444,11 @@
         {
           "number": 24,
           "title": "Backfill av historikken i sp-rettighetskategori",
-          "url": "https://github.com/navikt/sas-issues/issues/24",
+          "url": "https://github.com/navikt/sp-sas-issues/issues/24",
           "state": "CLOSED",
           "closedAt": "2026-11-04T19:06:00Z",
           "repository": {
-            "nameWithOwner": "navikt/sas-issues"
+            "nameWithOwner": "navikt/sp-sas-issues"
           },
           "assignees": {
             "nodes": []
@@ -473,11 +473,11 @@
               {
                 "number": 23,
                 "title": "Endepunkt for rettighetskategorier i spleis-api",
-                "url": "https://github.com/navikt/sas-issues/issues/23",
+                "url": "https://github.com/navikt/sp-sas-issues/issues/23",
                 "state": "CLOSED",
                 "closedAt": "2026-11-04T19:05:58Z",
                 "repository": {
-                  "nameWithOwner": "navikt/sas-issues"
+                  "nameWithOwner": "navikt/sp-sas-issues"
                 },
                 "assignees": {
                   "nodes": []
@@ -499,11 +499,11 @@
               {
                 "number": 17,
                 "title": "Skjelett for sp-rettighetskategori som svarer på behov",
-                "url": "https://github.com/navikt/sas-issues/issues/17",
+                "url": "https://github.com/navikt/sp-sas-issues/issues/17",
                 "state": "CLOSED",
                 "closedAt": "2026-11-04T19:05:46Z",
                 "repository": {
-                  "nameWithOwner": "navikt/sas-issues"
+                  "nameWithOwner": "navikt/sp-sas-issues"
                 },
                 "assignees": {
                   "nodes": []
@@ -528,11 +528,11 @@
         {
           "number": 25,
           "title": "Forkaste kombinerte rettighetskategorier i Spleis",
-          "url": "https://github.com/navikt/sas-issues/issues/25",
+          "url": "https://github.com/navikt/sp-sas-issues/issues/25",
           "state": "CLOSED",
           "closedAt": "2026-11-04T19:06:02Z",
           "repository": {
-            "nameWithOwner": "navikt/sas-issues"
+            "nameWithOwner": "navikt/sp-sas-issues"
           },
           "assignees": {
             "nodes": []
@@ -557,11 +557,11 @@
               {
                 "number": 22,
                 "title": "Rulle ut fase 1",
-                "url": "https://github.com/navikt/sas-issues/issues/22",
+                "url": "https://github.com/navikt/sp-sas-issues/issues/22",
                 "state": "CLOSED",
                 "closedAt": "2026-11-04T19:05:56Z",
                 "repository": {
-                  "nameWithOwner": "navikt/sas-issues"
+                  "nameWithOwner": "navikt/sp-sas-issues"
                 },
                 "assignees": {
                   "nodes": []
@@ -586,11 +586,11 @@
         {
           "number": 26,
           "title": "Konsistenssjekk av rettighetskategori i `AvventerHistorikk`",
-          "url": "https://github.com/navikt/sas-issues/issues/26",
+          "url": "https://github.com/navikt/sp-sas-issues/issues/26",
           "state": "CLOSED",
           "closedAt": "2026-11-04T19:06:04Z",
           "repository": {
-            "nameWithOwner": "navikt/sas-issues"
+            "nameWithOwner": "navikt/sp-sas-issues"
           },
           "assignees": {
             "nodes": []
@@ -615,11 +615,11 @@
               {
                 "number": 24,
                 "title": "Backfill av historikken i sp-rettighetskategori",
-                "url": "https://github.com/navikt/sas-issues/issues/24",
+                "url": "https://github.com/navikt/sp-sas-issues/issues/24",
                 "state": "CLOSED",
                 "closedAt": "2026-11-04T19:06:00Z",
                 "repository": {
-                  "nameWithOwner": "navikt/sas-issues"
+                  "nameWithOwner": "navikt/sp-sas-issues"
                 },
                 "assignees": {
                   "nodes": []
@@ -641,11 +641,11 @@
               {
                 "number": 22,
                 "title": "Rulle ut fase 1",
-                "url": "https://github.com/navikt/sas-issues/issues/22",
+                "url": "https://github.com/navikt/sp-sas-issues/issues/22",
                 "state": "CLOSED",
                 "closedAt": "2026-11-04T19:05:56Z",
                 "repository": {
-                  "nameWithOwner": "navikt/sas-issues"
+                  "nameWithOwner": "navikt/sp-sas-issues"
                 },
                 "assignees": {
                   "nodes": []
@@ -670,11 +670,11 @@
         {
           "number": 27,
           "title": "Skru på togglen for fase 3",
-          "url": "https://github.com/navikt/sas-issues/issues/27",
+          "url": "https://github.com/navikt/sp-sas-issues/issues/27",
           "state": "CLOSED",
           "closedAt": "2026-11-04T19:06:06Z",
           "repository": {
-            "nameWithOwner": "navikt/sas-issues"
+            "nameWithOwner": "navikt/sp-sas-issues"
           },
           "assignees": {
             "nodes": []
@@ -699,11 +699,11 @@
               {
                 "number": 26,
                 "title": "Konsistenssjekk av rettighetskategori i `AvventerHistorikk`",
-                "url": "https://github.com/navikt/sas-issues/issues/26",
+                "url": "https://github.com/navikt/sp-sas-issues/issues/26",
                 "state": "CLOSED",
                 "closedAt": "2026-11-04T19:06:04Z",
                 "repository": {
-                  "nameWithOwner": "navikt/sas-issues"
+                  "nameWithOwner": "navikt/sp-sas-issues"
                 },
                 "assignees": {
                   "nodes": []
@@ -725,11 +725,11 @@
               {
                 "number": 25,
                 "title": "Forkaste kombinerte rettighetskategorier i Spleis",
-                "url": "https://github.com/navikt/sas-issues/issues/25",
+                "url": "https://github.com/navikt/sp-sas-issues/issues/25",
                 "state": "CLOSED",
                 "closedAt": "2026-11-04T19:06:02Z",
                 "repository": {
-                  "nameWithOwner": "navikt/sas-issues"
+                  "nameWithOwner": "navikt/sp-sas-issues"
                 },
                 "assignees": {
                   "nodes": []
@@ -754,11 +754,11 @@
         {
           "number": 28,
           "title": "Fjerne backfill",
-          "url": "https://github.com/navikt/sas-issues/issues/28",
+          "url": "https://github.com/navikt/sp-sas-issues/issues/28",
           "state": "OPEN",
           "closedAt": null,
           "repository": {
-            "nameWithOwner": "navikt/sas-issues"
+            "nameWithOwner": "navikt/sp-sas-issues"
           },
           "assignees": {
             "nodes": []
@@ -783,11 +783,11 @@
               {
                 "number": 27,
                 "title": "Skru på togglen for fase 3",
-                "url": "https://github.com/navikt/sas-issues/issues/27",
+                "url": "https://github.com/navikt/sp-sas-issues/issues/27",
                 "state": "CLOSED",
                 "closedAt": "2026-11-04T19:06:06Z",
                 "repository": {
-                  "nameWithOwner": "navikt/sas-issues"
+                  "nameWithOwner": "navikt/sp-sas-issues"
                 },
                 "assignees": {
                   "nodes": []
@@ -812,11 +812,11 @@
         {
           "number": 29,
           "title": "`AVVENTER_RETTIGHETSKATEGORI` i Spock og spammer",
-          "url": "https://github.com/navikt/sas-issues/issues/29",
+          "url": "https://github.com/navikt/sp-sas-issues/issues/29",
           "state": "CLOSED",
           "closedAt": "2026-11-04T19:06:07Z",
           "repository": {
-            "nameWithOwner": "navikt/sas-issues"
+            "nameWithOwner": "navikt/sp-sas-issues"
           },
           "assignees": {
             "nodes": []
@@ -843,11 +843,11 @@
         {
           "number": 30,
           "title": "Påkrevd rettighetskategori-ID i opptjeningsbehovet",
-          "url": "https://github.com/navikt/sas-issues/issues/30",
+          "url": "https://github.com/navikt/sp-sas-issues/issues/30",
           "state": "OPEN",
           "closedAt": null,
           "repository": {
-            "nameWithOwner": "navikt/sas-issues"
+            "nameWithOwner": "navikt/sp-sas-issues"
           },
           "assignees": {
             "nodes": []
@@ -872,11 +872,11 @@
               {
                 "number": 21,
                 "title": "Rettighetskategori-ID i opptjeningsbehovet",
-                "url": "https://github.com/navikt/sas-issues/issues/21",
+                "url": "https://github.com/navikt/sp-sas-issues/issues/21",
                 "state": "CLOSED",
                 "closedAt": "2026-11-04T19:05:54Z",
                 "repository": {
-                  "nameWithOwner": "navikt/sas-issues"
+                  "nameWithOwner": "navikt/sp-sas-issues"
                 },
                 "assignees": {
                   "nodes": []

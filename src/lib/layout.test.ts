@@ -7,10 +7,10 @@ import avklare from "../../fixtures/epic-avklare-rettighetskategori.json";
 
 function ticket(number: number, fase: string): Ticket {
   return {
-    id: `navikt/sas-issues#${number}`,
+    id: `navikt/sp-sas-issues#${number}`,
     number,
     title: `Ticket ${number}`,
-    url: `https://github.com/navikt/sas-issues/issues/${number}`,
+    url: `https://github.com/navikt/sp-sas-issues/issues/${number}`,
     status: "klar",
     closedAt: null,
     fase,
