@@ -34,7 +34,7 @@ pnpm dev:mock
 
 ## Slik leser appen issuene
 
-Appen følger konvensjonene i [`docs/agents/issue-tracker.md`](https://github.com/navikt/helse-sas-meta/blob/main/docs/agents/issue-tracker.md) i sas-meta: labelen `epic:<slug>` samler en epic, `spec-issue` markerer specen, og GitHubs «blocked by» gir avhengighetene. En avklaring er et issue med labelen `avklaring:fag`, `avklaring:juridisk`, `avklaring:design` eller `avklaring:teknisk`, og blokkerer ticketene som venter på svaret. Issues med den gamle labelen `mangler-avklaring` vises som avklaringer uten type til de er migrert. Linjene `**Fase:**` og `**Repo:**` i issue-teksten gir fase og repo, og navnene på fasene hentes fra `## Faser` i specen. Mangler fasene, deler appen epicen ved utrullingene.
+Appen følger konvensjonene i [`docs/agents/issue-tracker.md`](https://github.com/navikt/sp-sas-meta/blob/main/docs/agents/issue-tracker.md) i sas-meta: labelen `epic:<slug>` samler en epic, `spec-issue` markerer specen, og GitHubs «blocked by» gir avhengighetene. En avklaring er et issue med labelen `avklaring:fag`, `avklaring:juridisk`, `avklaring:design` eller `avklaring:teknisk`, og blokkerer ticketene som venter på svaret. Issues med den gamle labelen `mangler-avklaring` vises som avklaringer uten type til de er migrert. Linjene `**Fase:**` og `**Repo:**` i issue-teksten gir fase og repo, og navnene på fasene hentes fra `## Faser` i specen. Mangler fasene, deler appen epicen ved utrullingene.
 
 | Status            | Regel                                                                 |
 | ----------------- | --------------------------------------------------------------------- |
