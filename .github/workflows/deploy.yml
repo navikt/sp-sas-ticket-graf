@@ -25,6 +25,7 @@ jobs:
       - name: Installer deps
         uses: ./.github/actions/setup-pnpm
       - run: pnpm run lint
+      - run: pnpm run format:check
       - run: pnpm run tsc
       - run: pnpm run test
 
