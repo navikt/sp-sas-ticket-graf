@@ -17,7 +17,18 @@
         "format:check": "oxfmt --check",
         "tsc": "tsc --noEmit",
         "test": "vitest run",
-        "test:e2e": "playwright test"
+        "test:e2e": "playwright test",
+        "install-precommit-hooks": "husky",
+        "lint-staged": "lint-staged"
+    },
+    "lint-staged": {
+        "*.{ts,tsx}": [
+            "oxlint --fix --no-error-on-unmatched-pattern",
+            "oxfmt --no-error-on-unmatched-pattern"
+        ],
+        "*.{js,mjs,css,scss,md,json,yml,yaml}": [
+            "oxfmt --no-error-on-unmatched-pattern"
+        ]
     },
     "dependencies": {
         "@xyflow/react": "^13.0.3",
@@ -33,6 +44,8 @@
         "@types/node": "^24.19.4",
         "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0",
+        "husky": "^9.1.7",
+        "lint-staged": "^17.6.3",
         "oxfmt": "^0.81.0",
         "oxlint": "^1.96.0",
         "tailwindcss": "^4.3.5",
