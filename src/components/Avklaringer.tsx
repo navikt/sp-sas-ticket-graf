@@ -12,7 +12,7 @@ export function Avklaringer({ avklaringer }: { avklaringer: Avklaring[] }) {
     const grupper = groupAvklaringer(avklaringer);
 
     return (
-        <section aria-labelledby="avklaringer" data-testid="avklaringer" className="mt-8">
+        <section aria-labelledby="avklaringer" data-testid="avklaringer" className="mt-10">
             <h2 id="avklaringer" className="text-lg font-semibold text-slate-900">
                 Utestående avklaringer
             </h2>

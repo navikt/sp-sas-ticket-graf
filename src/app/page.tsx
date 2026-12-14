@@ -45,8 +45,6 @@ export default async function Home() {
                 Se tidslinjen
             </Link>
 
-            <Avklaringer avklaringer={avklaringer} />
-
             {overview.length === 0 ? (
                 <p className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-500">
                     Fant ingen labels som starter med <code>epic:</code> i navikt/sp-sas-issues.
@@ -82,6 +80,8 @@ export default async function Home() {
                     )}
                 </>
             )}
+
+            <Avklaringer avklaringer={avklaringer} />
         </main>
     );
 }

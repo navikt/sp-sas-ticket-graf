@@ -4,7 +4,7 @@ Viser specer og tickets i [`navikt/sp-sas-issues`](https://github.com/navikt/sp-
 
 ## Hva appen gjør
 
-- **Forsiden** viser alle epicene med status for ticketene. Epicer der ingen issuer er oppdatert de siste 7 dagene, ligger i en sammenslått seksjon for inaktive epicer, og ferdige epicer ligger i en egen. Øverst står de åpne avklaringene, gruppert etter hvilket fagområde som må svare, med ticketene hver av dem blokkerer.
+- **Forsiden** viser alle epicene med status for ticketene. Epicer der ingen issuer er oppdatert de siste 7 dagene, ligger i en sammenslått seksjon for inaktive epicer, og ferdige epicer ligger i en egen. Under epicene står de åpne avklaringene, gruppert etter hvilket fagområde som må svare, med ticketene hver av dem blokkerer.
 - **En epic** vises som en graf over ticketene, med piler for avhengighetene og en boks per fase. Hver ticket er farget etter status og lenker til issuet på GitHub.
 - **Tidslinjen** viser når epicene ble levert.
 
