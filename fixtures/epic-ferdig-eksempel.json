@@ -8,6 +8,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/950",
                     "state": "CLOSED",
                     "closedAt": "2026-10-20T10:00:00Z",
+                    "updatedAt": "2026-10-20T10:00:00Z",
                     "body": "## Problem\n\nOppdiktet spec for mock.\n",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
@@ -39,6 +40,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/951",
                     "state": "CLOSED",
                     "closedAt": "2026-10-10T10:00:00Z",
+                    "updatedAt": "2026-10-10T10:00:00Z",
                     "body": "**Fase:** 1\n\n**Repo:** `sp-ferdig`\n\n**Hva skal lages:** Oppdiktet ticket for mock.\n",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
@@ -70,6 +72,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/952",
                     "state": "CLOSED",
                     "closedAt": "2026-10-15T10:00:00Z",
+                    "updatedAt": "2026-10-15T10:00:00Z",
                     "body": "**Fase:** 1\n\n**Repo:** `sp-ferdig`\n\n**Hva skal lages:** Oppdiktet ticket for mock.\n",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"

@@ -48,6 +48,13 @@ export function isMock(): boolean {
     return process.env.GITHUB_MOCK === 'true';
 }
 
+// Testdataene har faste datoer, så mocken låser klokka for at pågående og inaktive epicer skal bli de samme hver gang.
+const MOCK_NOW = '2026-11-12T12:00:00Z';
+
+export function now(): Date {
+    return isMock() ? new Date(MOCK_NOW) : new Date();
+}
+
 export function transport(): Transport {
     return isMock() ? fixtureTransport : cachedGitHubTransport;
 }
@@ -70,6 +77,7 @@ function toSummary(epic: EpicIssuesResponse): EpicSummaryResponse {
                 nodes: nodes.map((it) => ({
                     state: it.state,
                     closedAt: it.closedAt,
+                    updatedAt: it.updatedAt,
                     assignees: { totalCount: it.assignees.nodes.length },
                     labels: it.labels,
                     issueDependenciesSummary: it.issueDependenciesSummary,

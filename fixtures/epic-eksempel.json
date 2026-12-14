@@ -12,6 +12,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/900",
                     "state": "OPEN",
                     "closedAt": null,
+                    "updatedAt": "2026-11-06T08:30:00Z",
                     "body": "## Problem\n\nOppdiktet spec for mock.\n\n## Faser\n\n1. **Grunnmur.** Oppdiktet fase for mock.\n2. **Skyggemodus.** Ticketer: #904 og #905.\n",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
@@ -43,6 +44,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/901",
                     "state": "CLOSED",
                     "closedAt": "2026-10-02T09:12:00Z",
+                    "updatedAt": "2026-10-02T09:12:00Z",
                     "body": "**Fase:** 1\n\n**Repo:** `sp-eksempel`\n\n**Hva skal lages:** Oppdiktet ticket for mock.\n",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
@@ -74,6 +76,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/902",
                     "state": "CLOSED",
                     "closedAt": "2026-10-15T13:40:00Z",
+                    "updatedAt": "2026-10-15T13:40:00Z",
                     "body": "**Fase:** 1\n\n**Repo:** `sp-eksempel`, `spleis`\n\n**Hva skal lages:** Oppdiktet ticket for mock.\n",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
@@ -132,6 +135,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/903",
                     "state": "OPEN",
                     "closedAt": null,
+                    "updatedAt": "2026-11-06T08:30:00Z",
                     "body": "**Fase:** 1\n\n**Repo:** `spleis`\n\n**Hva skal lages:** Oppdiktet ticket for mock.\n",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
@@ -221,6 +225,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/904",
                     "state": "OPEN",
                     "closedAt": null,
+                    "updatedAt": "2026-11-06T08:30:00Z",
                     "body": "**Fase:** 2\n\n**Repo:** `spleis`\n\n**Hva skal lages:** Oppdiktet ticket for mock.\n",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
@@ -279,6 +284,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/905",
                     "state": "OPEN",
                     "closedAt": null,
+                    "updatedAt": "2026-11-06T08:30:00Z",
                     "body": "**Fase:** 2\n\n**Repo:** `sp-eksempel`\n\n**Hva skal lages:** Oppdiktet ticket for mock.\n",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
@@ -363,6 +369,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/906",
                     "state": "OPEN",
                     "closedAt": null,
+                    "updatedAt": "2026-11-06T08:30:00Z",
                     "body": "**Fase:** 3\n\n**Repo:** `spleis`, `sp-eksempel`\n\n**Hva skal lages:** Oppdiktet ticket for mock.\n",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
@@ -478,6 +485,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/907",
                     "state": "OPEN",
                     "closedAt": null,
+                    "updatedAt": "2026-11-06T08:30:00Z",
                     "body": "**Repo:** `spleis`\n\n**Hva skal lages:** Oppdiktet ticket for mock.\n",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"

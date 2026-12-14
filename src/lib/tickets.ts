@@ -111,6 +111,13 @@ export function isEpicDone(counts: Record<Status, number>): boolean {
     return counts.ferdig > 0 && STATUSES.every((it) => it === 'ferdig' || counts[it] === 0);
 }
 
+export const INACTIVE_AFTER_DAYS = 7;
+
+export function isEpicInactive(lastUpdatedAt: string | null, now: Date): boolean {
+    if (lastUpdatedAt === null) return true;
+    return now.getTime() - Date.parse(lastUpdatedAt) > INACTIVE_AFTER_DAYS * 24 * 60 * 60 * 1000;
+}
+
 export function parseFase(body: string): string | null {
     return body.match(/^\*\*Fase:\*\*\s*(.+?)\s*$/m)?.[1] ?? null;
 }

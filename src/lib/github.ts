@@ -54,6 +54,7 @@ export const EPIC_ISSUES_QUERY = /* GraphQL */ `
           url
           state
           closedAt
+          updatedAt
           body
           repository {
             nameWithOwner
@@ -116,6 +117,7 @@ export const EPIC_SUMMARY_QUERY = /* GraphQL */ `
                 nodes {
                     state
                     closedAt
+                    updatedAt
                     assignees {
                         totalCount
                     }
@@ -203,6 +205,7 @@ interface BlockerNode extends IssueFields {
 }
 
 interface IssueNode extends IssueFields {
+    updatedAt: string;
     body: string;
     issueDependenciesSummary: { blockedBy: number; totalBlockedBy: number };
     blockedBy: Nodes<BlockerNode>;
@@ -211,6 +214,7 @@ interface IssueNode extends IssueFields {
 interface SummaryNode {
     state: 'OPEN' | 'CLOSED';
     closedAt: string | null;
+    updatedAt: string;
     assignees: { totalCount: number };
     labels: Nodes<{ name: string }>;
     issueDependenciesSummary: { blockedBy: number };
@@ -237,6 +241,7 @@ export type AvklaringerResponse = Page<AvklaringNode>;
 export interface EpicSummary {
     counts: Record<Status, number>;
     deliveredAt: string | null;
+    lastUpdatedAt: string | null;
 }
 
 export async function fetchEpics(transport: Transport): Promise<Epic[]> {
@@ -265,14 +270,10 @@ export async function fetchEpicSummary(transport: Transport, epic: string): Prom
             }),
         ),
     );
-    const deliveredAt = isEpicDone(counts)
-        ? (issues
-              .map((it) => it.closedAt)
-              .filter((it): it is string => it !== null)
-              .sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? null)
-        : null;
+    const deliveredAt = isEpicDone(counts) ? latest(issues.map((it) => it.closedAt)) : null;
+    const lastUpdatedAt = latest(nodes.map((it) => it.updatedAt));
 
-    return { counts, deliveredAt };
+    return { counts, deliveredAt, lastUpdatedAt };
 }
 
 export async function fetchAvklaringer(transport: Transport): Promise<Avklaring[]> {
@@ -301,6 +302,12 @@ export async function fetchAvklaringer(transport: Transport): Promise<Avklaring[
                 })),
         };
     });
+}
+
+function latest(timestamps: (string | null)[]): string | null {
+    return (
+        timestamps.filter((it): it is string => it !== null).sort((a, b) => Date.parse(b) - Date.parse(a))[0] ?? null
+    );
 }
 
 function epicVariables(epic: string) {

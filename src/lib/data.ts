@@ -4,6 +4,8 @@ import { fetchAvklaringer, fetchEpicIssues, fetchEpicSummary, fetchEpics, type E
 import { buildEpicGraph, type Epic, type EpicGraph } from './tickets';
 import { transport } from './transport';
 
+export { now } from './transport';
+
 export async function loadEpics(): Promise<Epic[]> {
     return fetchEpics(transport());
 }

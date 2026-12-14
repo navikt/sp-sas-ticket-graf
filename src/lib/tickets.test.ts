@@ -6,7 +6,16 @@ import epics from '../../fixtures/epics.json';
 import { groupAvklaringer } from './avklaringer';
 import { fetchAvklaringer, fetchEpicSummary, fetchEpicIssues, fetchEpics, type Transport } from './github';
 import { layoutGraph, TICKET_HEIGHT, TICKET_WIDTH } from './layout';
-import { buildEpicGraph, deriveStatus, isEpicDone, parseFase, parseFaser, parseRepos, type Issue } from './tickets';
+import {
+    buildEpicGraph,
+    deriveStatus,
+    isEpicDone,
+    isEpicInactive,
+    parseFase,
+    parseFaser,
+    parseRepos,
+    type Issue,
+} from './tickets';
 
 const fixtureTransport: Transport = async <T>(query: string) => (query.includes('query Epics') ? epics : eksempel) as T;
 
@@ -60,9 +69,11 @@ describe('fetchEpicSummary', () => {
             openBlockers: number,
             labels: string[] = [],
             closedAt: string | null = null,
+            updatedAt = '2026-10-01T10:00:00Z',
         ) => ({
             state,
             closedAt,
+            updatedAt,
             assignees: { totalCount: assignees },
             labels: { nodes: labels.map((name) => ({ name })) },
             issueDependenciesSummary: { blockedBy: openBlockers },
@@ -73,10 +84,10 @@ describe('fetchEpicSummary', () => {
                     issues: {
                         pageInfo: { hasNextPage: false, endCursor: null },
                         nodes: [
-                            node('CLOSED', 0, 0, ['spec-issue'], '2026-10-25T10:00:00Z'),
+                            node('CLOSED', 0, 0, ['spec-issue'], '2026-10-25T10:00:00Z', '2026-10-25T10:00:00Z'),
                             node('CLOSED', 1, 1),
                             node('OPEN', 1, 1),
-                            node('OPEN', 0, 2),
+                            node('OPEN', 0, 2, [], null, '2026-10-20T10:00:00Z'),
                             node('OPEN', 0, 0),
                             node('OPEN', 0, 0),
                             node('OPEN', 1, 0, ['mangler-avklaring']),
@@ -88,6 +99,7 @@ describe('fetchEpicSummary', () => {
         expect(await fetchEpicSummary(transport, 'x')).toEqual({
             counts: { ferdig: 1, 'mangler-avklaring': 1, pågår: 1, blokkert: 1, klar: 2 },
             deliveredAt: null,
+            lastUpdatedAt: '2026-10-25T10:00:00Z',
         });
     });
 
@@ -101,6 +113,7 @@ describe('fetchEpicSummary', () => {
                             {
                                 state: 'CLOSED',
                                 closedAt: '2026-10-25T10:00:00Z',
+                                updatedAt: '2026-10-25T10:00:00Z',
                                 assignees: { totalCount: 0 },
                                 labels: { nodes: [{ name: 'spec-issue' }] },
                                 issueDependenciesSummary: { blockedBy: 0 },
@@ -108,6 +121,7 @@ describe('fetchEpicSummary', () => {
                             {
                                 state: 'CLOSED',
                                 closedAt: '2026-10-10T10:00:00Z',
+                                updatedAt: '2026-10-10T10:00:00Z',
                                 assignees: { totalCount: 0 },
                                 labels: { nodes: [] },
                                 issueDependenciesSummary: { blockedBy: 0 },
@@ -115,6 +129,7 @@ describe('fetchEpicSummary', () => {
                             {
                                 state: 'CLOSED',
                                 closedAt: '2026-10-20T10:00:00Z',
+                                updatedAt: '2026-10-20T10:00:00Z',
                                 assignees: { totalCount: 0 },
                                 labels: { nodes: [] },
                                 issueDependenciesSummary: { blockedBy: 0 },
@@ -127,6 +142,7 @@ describe('fetchEpicSummary', () => {
         expect(await fetchEpicSummary(transport, 'x')).toEqual({
             counts: { ferdig: 2, 'mangler-avklaring': 0, pågår: 0, blokkert: 0, klar: 0 },
             deliveredAt: '2026-10-20T10:00:00Z',
+            lastUpdatedAt: '2026-10-25T10:00:00Z',
         });
     });
 
@@ -140,6 +156,7 @@ describe('fetchEpicSummary', () => {
                             {
                                 state: 'CLOSED',
                                 closedAt: '2026-10-10T10:00:00Z',
+                                updatedAt: '2026-10-10T10:00:00Z',
                                 assignees: { totalCount: 0 },
                                 labels: { nodes: [] },
                                 issueDependenciesSummary: { blockedBy: 0 },
@@ -147,6 +164,7 @@ describe('fetchEpicSummary', () => {
                             {
                                 state: 'OPEN',
                                 closedAt: null,
+                                updatedAt: '2026-10-12T10:00:00Z',
                                 assignees: { totalCount: 0 },
                                 labels: { nodes: [] },
                                 issueDependenciesSummary: { blockedBy: 0 },
@@ -157,6 +175,23 @@ describe('fetchEpicSummary', () => {
             }) as T;
 
         expect((await fetchEpicSummary(transport, 'x')).deliveredAt).toBeNull();
+    });
+});
+
+describe('isEpicInactive', () => {
+    const now = new Date('2026-11-12T12:00:00Z');
+
+    it('er pågående når noe er oppdatert de siste 7 dagene', () => {
+        expect(isEpicInactive('2026-11-05T12:00:00Z', now)).toBe(false);
+        expect(isEpicInactive('2026-11-12T11:00:00Z', now)).toBe(false);
+    });
+
+    it('er inaktiv når ingenting er oppdatert de siste 7 dagene', () => {
+        expect(isEpicInactive('2026-11-05T11:59:59Z', now)).toBe(true);
+    });
+
+    it('er inaktiv uten issuer', () => {
+        expect(isEpicInactive(null, now)).toBe(true);
     });
 });
 

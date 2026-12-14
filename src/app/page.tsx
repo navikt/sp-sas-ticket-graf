@@ -4,14 +4,14 @@ import { Avklaringer } from '@/components/Avklaringer';
 import { ErrorPanel } from '@/components/ErrorPanel';
 import { Progress } from '@/components/Progress';
 import type { Avklaring } from '@/lib/avklaringer';
-import { loadAvklaringer, loadEpicSummary, loadEpics } from '@/lib/data';
+import { loadAvklaringer, loadEpicSummary, loadEpics, now } from '@/lib/data';
 import { epicTitle } from '@/lib/format';
 import { statusStyle } from '@/lib/status-style';
-import { type Epic, isEpicDone, type Status, STATUSES } from '@/lib/tickets';
+import { type Epic, INACTIVE_AFTER_DAYS, isEpicDone, isEpicInactive, type Status, STATUSES } from '@/lib/tickets';
 
 export const dynamic = 'force-dynamic';
 
-type EpicOverview = { epic: Epic; counts: Record<Status, number> };
+type EpicOverview = { epic: Epic; counts: Record<Status, number>; lastUpdatedAt: string | null };
 
 export default async function Home() {
     let overview: EpicOverview[];
@@ -19,14 +19,17 @@ export default async function Home() {
     try {
         const epics = await loadEpics();
         [overview, avklaringer] = await Promise.all([
-            Promise.all(epics.map(async (epic) => ({ epic, counts: (await loadEpicSummary(epic.slug)).counts }))),
+            Promise.all(epics.map(async (epic) => ({ epic, ...(await loadEpicSummary(epic.slug)) }))),
             loadAvklaringer(),
         ]);
     } catch (error) {
         return <ErrorPanel error={error} />;
     }
 
-    const active = overview.filter((it) => !isEpicDone(it.counts));
+    const today = now();
+    const notDone = overview.filter((it) => !isEpicDone(it.counts));
+    const active = notDone.filter((it) => !isEpicInactive(it.lastUpdatedAt, today));
+    const inactive = notDone.filter((it) => isEpicInactive(it.lastUpdatedAt, today));
     const done = overview.filter((it) => isEpicDone(it.counts));
 
     return (
@@ -55,33 +58,63 @@ export default async function Home() {
                             Pågående epicer
                         </h2>
                         {active.length === 0 ? (
-                            <p className="mt-4 text-sm text-slate-500">Alle epicene er ferdige.</p>
+                            <p className="mt-4 text-sm text-slate-500">
+                                {notDone.length === 0
+                                    ? 'Alle epicene er ferdige.'
+                                    : `Ingen epicer er oppdatert de siste ${INACTIVE_AFTER_DAYS} dagene.`}
+                            </p>
                         ) : (
                             <EpicCards overview={active} testId="aktive-epicer" />
                         )}
                     </section>
 
+                    {inactive.length > 0 && (
+                        <CollapsibleEpics
+                            title="Inaktive epicer"
+                            description={`Ikke oppdatert de siste ${INACTIVE_AFTER_DAYS} dagene.`}
+                            overview={inactive}
+                            testId="inaktive-epicer"
+                        />
+                    )}
+
                     {done.length > 0 && (
-                        <details data-testid="ferdige-epicer" className="group/ferdige mt-10">
-                            <summary className="flex cursor-pointer list-none items-center gap-2 text-lg font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
-                                <svg
-                                    aria-hidden
-                                    viewBox="0 0 20 20"
-                                    className="h-4 w-4 -rotate-90 text-slate-400 transition group-open/ferdige:rotate-0"
-                                >
-                                    <path
-                                        fill="currentColor"
-                                        d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"
-                                    />
-                                </svg>
-                                Ferdige epicer ({done.length})
-                            </summary>
-                            <EpicCards overview={done} />
-                        </details>
+                        <CollapsibleEpics title="Ferdige epicer" overview={done} testId="ferdige-epicer" />
                     )}
                 </>
             )}
         </main>
+    );
+}
+
+function CollapsibleEpics({
+    title,
+    description,
+    overview,
+    testId,
+}: {
+    title: string;
+    description?: string;
+    overview: EpicOverview[];
+    testId: string;
+}) {
+    return (
+        <details data-testid={testId} className="group/epicer mt-10">
+            <summary className="flex cursor-pointer list-none items-center gap-2 text-lg font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
+                <svg
+                    aria-hidden
+                    viewBox="0 0 20 20"
+                    className="h-4 w-4 -rotate-90 text-slate-400 transition group-open/epicer:rotate-0"
+                >
+                    <path
+                        fill="currentColor"
+                        d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"
+                    />
+                </svg>
+                {title} ({overview.length})
+            </summary>
+            {description && <p className="mt-2 text-sm text-slate-500">{description}</p>}
+            <EpicCards overview={overview} />
+        </details>
     );
 }
 

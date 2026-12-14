@@ -12,6 +12,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/101",
                     "state": "OPEN",
                     "closedAt": null,
+                    "updatedAt": "2026-11-06T08:30:00Z",
                     "body": "_Flyttet fra `docs/specs/avklare-rettighetskategori.md` i helse-sas-meta. Ticketene er sub-issues av dette issuet._\n",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
@@ -43,6 +44,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/17",
                     "state": "CLOSED",
                     "closedAt": "2026-11-04T19:05:46Z",
+                    "updatedAt": "2026-11-04T19:05:46Z",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
                     },
@@ -74,6 +76,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/18",
                     "state": "CLOSED",
                     "closedAt": "2026-11-04T19:05:48Z",
+                    "updatedAt": "2026-11-04T19:05:48Z",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
                     },
@@ -132,6 +135,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/19",
                     "state": "CLOSED",
                     "closedAt": "2026-11-04T19:05:50Z",
+                    "updatedAt": "2026-11-04T19:05:50Z",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
                     },
@@ -163,6 +167,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/20",
                     "state": "CLOSED",
                     "closedAt": "2026-11-04T19:05:52Z",
+                    "updatedAt": "2026-11-04T19:05:52Z",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
                     },
@@ -221,6 +226,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/21",
                     "state": "CLOSED",
                     "closedAt": "2026-11-04T19:05:54Z",
+                    "updatedAt": "2026-11-04T19:05:54Z",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
                     },
@@ -279,6 +285,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/22",
                     "state": "CLOSED",
                     "closedAt": "2026-11-04T19:05:56Z",
+                    "updatedAt": "2026-11-04T19:05:56Z",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
                     },
@@ -389,6 +396,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/23",
                     "state": "CLOSED",
                     "closedAt": "2026-11-04T19:05:58Z",
+                    "updatedAt": "2026-11-04T19:05:58Z",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
                     },
@@ -447,6 +455,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/24",
                     "state": "CLOSED",
                     "closedAt": "2026-11-04T19:06:00Z",
+                    "updatedAt": "2026-11-04T19:06:00Z",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
                     },
@@ -531,6 +540,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/25",
                     "state": "CLOSED",
                     "closedAt": "2026-11-04T19:06:02Z",
+                    "updatedAt": "2026-11-04T19:06:02Z",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
                     },
@@ -589,6 +599,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/26",
                     "state": "CLOSED",
                     "closedAt": "2026-11-04T19:06:04Z",
+                    "updatedAt": "2026-11-04T19:06:04Z",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
                     },
@@ -673,6 +684,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/27",
                     "state": "CLOSED",
                     "closedAt": "2026-11-04T19:06:06Z",
+                    "updatedAt": "2026-11-04T19:06:06Z",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
                     },
@@ -757,6 +769,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/28",
                     "state": "OPEN",
                     "closedAt": null,
+                    "updatedAt": "2026-11-06T08:30:00Z",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
                     },
@@ -815,6 +828,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/29",
                     "state": "CLOSED",
                     "closedAt": "2026-11-04T19:06:07Z",
+                    "updatedAt": "2026-11-04T19:06:07Z",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
                     },
@@ -846,6 +860,7 @@
                     "url": "https://github.com/navikt/sp-sas-issues/issues/30",
                     "state": "OPEN",
                     "closedAt": null,
+                    "updatedAt": "2026-11-06T08:30:00Z",
                     "repository": {
                         "nameWithOwner": "navikt/sp-sas-issues"
                     },
