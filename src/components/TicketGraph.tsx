@@ -25,11 +25,12 @@ import { Avatar } from './Avatar';
 import { AvklaringChip } from './AvklaringChip';
 import { IssueTitle } from './IssueTitle';
 import { StatusBadge } from './StatusBadge';
+import { WayfinderChip } from './WayfinderChip';
 
 const MAX_REPOS = 2;
 
 function TicketCard({ data }: NodeProps<TicketNode>) {
-    const { ticket, closedLabel, closesPhase } = data;
+    const { ticket, closedLabel, closesPhase, next } = data;
     const style = statusStyle[ticket.status];
     const extraRepos = ticket.repos.length - MAX_REPOS;
 
@@ -40,7 +41,8 @@ function TicketCard({ data }: NodeProps<TicketNode>) {
             data-status={ticket.status}
             data-external={ticket.external}
             data-closes-phase={closesPhase ?? undefined}
-            className={`group relative flex h-full w-full flex-col overflow-hidden rounded-xl border py-2.5 pr-3 pl-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${style.card} ${ticket.external ? 'border-dashed opacity-90' : ''} ${closesPhase ? 'ring-2 ring-slate-900/10 ring-offset-1' : ''}`}
+            data-next={next || undefined}
+            className={`group relative flex h-full w-full flex-col overflow-hidden rounded-xl border py-2.5 pr-3 pl-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${style.card} ${ticket.external ? 'border-dashed opacity-90' : ''} ${closesPhase ? 'ring-2 ring-slate-900/10 ring-offset-1' : ''} ${next ? 'ring-2 ring-amber-400 ring-offset-2' : ''}`}
         >
             <span className={`absolute inset-y-0 left-0 w-1.5 ${style.accent}`} aria-hidden />
             <Handle type="target" position={Position.Left} className="!h-2 !w-2 !border-0 !bg-slate-300 !opacity-0" />
@@ -50,6 +52,16 @@ function TicketCard({ data }: NodeProps<TicketNode>) {
                 <span className="flex min-w-0 items-center gap-1.5">
                     <span className="font-mono text-xs font-medium text-slate-500">#{ticket.number}</span>
                     {ticket.avklaring && <AvklaringChip type={ticket.avklaring} />}
+                    {ticket.wayfinder && <WayfinderChip type={ticket.wayfinder} />}
+                    {next && (
+                        <span
+                            data-testid="neste"
+                            title="Den første ticketen på frontieren i kartets rekkefølge"
+                            className="shrink-0 rounded-md bg-amber-400 px-1.5 py-0.5 text-[10px] font-semibold text-amber-950"
+                        >
+                            Neste
+                        </span>
+                    )}
                     {closesPhase && (
                         <span
                             data-testid="closes-phase"

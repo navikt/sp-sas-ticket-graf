@@ -5,14 +5,19 @@ import eksempel from '../../fixtures/epic-eksempel.json';
 import ferdigEksempel from '../../fixtures/epic-ferdig-eksempel.json';
 import graderteAndreYtelser from '../../fixtures/epic-graderte-andre-ytelser.json';
 import epics from '../../fixtures/epics.json';
+import wayfinderKart from '../../fixtures/wayfinder-kart-eksempel.json';
 import { TtlCache } from './cache';
 import {
     AVKLARINGER_QUERY,
     EPIC_ISSUES_QUERY,
     EPIC_SUMMARY_QUERY,
     EPICS_QUERY,
+    MAP_QUERY,
+    MAPS_QUERY,
     type EpicIssuesResponse,
     type EpicSummaryResponse,
+    type MapResponse,
+    type MapsResponse,
     type Transport,
 } from './github';
 
@@ -38,6 +43,8 @@ const emptyEpic: EpicIssuesResponse = {
     repository: { issues: { nodes: [], pageInfo: { hasNextPage: false, endCursor: null } } },
 };
 
+const mapFixtures: MapResponse[] = [wayfinderKart as MapResponse];
+
 export class MissingTokenError extends Error {
     constructor() {
         super('GITHUB_TOKEN mangler');
@@ -62,6 +69,11 @@ export function transport(): Transport {
 const fixtureTransport: Transport = async <T>(query: string, variables: Record<string, unknown>) => {
     if (query === EPICS_QUERY) return epics as T;
     if (query === AVKLARINGER_QUERY) return avklaringer as T;
+    if (query === MAPS_QUERY) return toMapsSummary() as T;
+    if (query === MAP_QUERY) {
+        const map = mapFixtures.find((it) => it.repository.issue?.number === variables.number);
+        return (map ?? { repository: { issue: null } }) as T;
+    }
     const epic = epicFixtures[String(variables.label)] ?? emptyEpic;
     if (query === EPIC_ISSUES_QUERY) return epic as T;
     if (query === EPIC_SUMMARY_QUERY) return toSummary(epic) as T;
@@ -82,6 +94,36 @@ function toSummary(epic: EpicIssuesResponse): EpicSummaryResponse {
                     labels: it.labels,
                     issueDependenciesSummary: it.issueDependenciesSummary,
                 })),
+            },
+        },
+    };
+}
+
+function toMapsSummary(): MapsResponse {
+    return {
+        repository: {
+            issues: {
+                pageInfo: { hasNextPage: false, endCursor: null },
+                nodes: mapFixtures.flatMap(({ repository: { issue } }) =>
+                    issue
+                        ? [
+                              {
+                                  number: issue.number,
+                                  title: issue.title,
+                                  url: issue.url,
+                                  state: issue.state,
+                                  subIssues: {
+                                      nodes: issue.subIssues.nodes.map((it) => ({
+                                          state: it.state,
+                                          assignees: { totalCount: it.assignees.nodes.length },
+                                          labels: it.labels,
+                                          issueDependenciesSummary: it.issueDependenciesSummary,
+                                      })),
+                                  },
+                              },
+                          ]
+                        : [],
+                ),
             },
         },
     };

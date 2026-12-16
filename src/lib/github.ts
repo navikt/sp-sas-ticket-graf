@@ -16,7 +16,9 @@ import {
     type Issue,
     type Status,
     ticketId,
+    WAYFINDER_MAP_LABEL,
 } from './tickets';
+import { buildMapGraph, type MapGraph, type MapSummary } from './wayfinder';
 
 export const OWNER = 'navikt';
 export const REPO = 'sp-sas-issues';
@@ -40,15 +42,7 @@ export const EPICS_QUERY = /* GraphQL */ `
     }
 `;
 
-export const EPIC_ISSUES_QUERY = /* GraphQL */ `
-  query EpicIssues($owner: String!, $name: String!, $label: String!, $cursor: String) {
-    repository(owner: $owner, name: $name) {
-      issues(first: 100, after: $cursor, labels: [$label], states: [OPEN, CLOSED]) {
-        pageInfo {
-          hasNextPage
-          endCursor
-        }
-        nodes {
+const ISSUE_NODE_FIELDS = /* GraphQL */ `
           number
           title
           url
@@ -99,6 +93,84 @@ export const EPIC_ISSUES_QUERY = /* GraphQL */ `
                 blockedBy
               }
             }
+          }
+`;
+
+export const EPIC_ISSUES_QUERY = /* GraphQL */ `
+  query EpicIssues($owner: String!, $name: String!, $label: String!, $cursor: String) {
+    repository(owner: $owner, name: $name) {
+      issues(first: 100, after: $cursor, labels: [$label], states: [OPEN, CLOSED]) {
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
+        nodes {
+          ${ISSUE_NODE_FIELDS}
+        }
+      }
+    }
+  }
+`;
+
+// Et kart med flere tickets enn dette viser bare de første. Grensen styrer kostnaden sammen med MAX_BLOCKERS.
+export const MAX_MAP_TICKETS = 50;
+
+export const MAPS_QUERY = /* GraphQL */ `
+    query Maps($owner: String!, $name: String!, $label: String!, $cursor: String) {
+        repository(owner: $owner, name: $name) {
+            issues(first: 50, after: $cursor, labels: [$label], states: [OPEN, CLOSED]) {
+                pageInfo {
+                    hasNextPage
+                    endCursor
+                }
+                nodes {
+                    number
+                    title
+                    url
+                    state
+                    subIssues(first: ${MAX_MAP_TICKETS}) {
+                        nodes {
+                            state
+                            assignees {
+                                totalCount
+                            }
+                            labels(first: 20) {
+                                nodes {
+                                    name
+                                }
+                            }
+                            issueDependenciesSummary {
+                                blockedBy
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+`;
+
+export const MAP_QUERY = /* GraphQL */ `
+  query Map($owner: String!, $name: String!, $number: Int!) {
+    repository(owner: $owner, name: $name) {
+      issue(number: $number) {
+        number
+        title
+        url
+        state
+        closedAt
+        body
+        labels(first: 20) {
+          nodes {
+            name
+          }
+        }
+        subIssuesSummary {
+          total
+        }
+        subIssues(first: ${MAX_MAP_TICKETS}) {
+          nodes {
+            ${ISSUE_NODE_FIELDS}
           }
         }
       }
@@ -238,6 +310,28 @@ export type EpicIssuesResponse = Page<IssueNode>;
 export type EpicSummaryResponse = Page<SummaryNode>;
 export type AvklaringerResponse = Page<AvklaringNode>;
 
+interface MapSummaryNode {
+    number: number;
+    title: string;
+    url: string;
+    state: 'OPEN' | 'CLOSED';
+    subIssues: Nodes<Omit<SummaryNode, 'closedAt' | 'updatedAt'>>;
+}
+
+export type MapsResponse = Page<MapSummaryNode>;
+
+export interface MapResponse {
+    repository: {
+        issue:
+            | (Omit<IssueFields, 'repository' | 'assignees'> & {
+                  body: string;
+                  subIssuesSummary: { total: number };
+                  subIssues: Nodes<IssueNode>;
+              })
+            | null;
+    };
+}
+
 export interface EpicSummary {
     counts: Record<Status, number>;
     deliveredAt: string | null;
@@ -302,6 +396,51 @@ export async function fetchAvklaringer(transport: Transport): Promise<Avklaring[
                 })),
         };
     });
+}
+
+export async function fetchMaps(transport: Transport): Promise<MapSummary[]> {
+    const nodes = await fetchAllPages<MapSummaryNode>(transport, MAPS_QUERY, { label: WAYFINDER_MAP_LABEL });
+    return nodes
+        .map((node) => ({
+            number: node.number,
+            title: node.title,
+            url: node.url,
+            state: node.state,
+            counts: countStatuses(
+                node.subIssues.nodes.map((it) =>
+                    deriveStatus({
+                        state: it.state,
+                        labels: it.labels.nodes.map((label) => label.name),
+                        assigneeCount: it.assignees.totalCount,
+                        openBlockerCount: it.issueDependenciesSummary.blockedBy,
+                    }),
+                ),
+            ),
+        }))
+        .sort((a, b) => b.number - a.number);
+}
+
+/** Gir `null` når issuet ikke finnes eller ikke er et wayfinder-kart. */
+export async function fetchMap(transport: Transport, number: number): Promise<MapGraph | null> {
+    const data = await transport<MapResponse>(MAP_QUERY, { owner: OWNER, name: REPO, number });
+    const issue = data.repository.issue;
+    if (!issue || !issue.labels.nodes.some((it) => it.name === WAYFINDER_MAP_LABEL)) return null;
+    if (issue.subIssuesSummary.total > issue.subIssues.nodes.length) {
+        console.warn(
+            `Kartet ${OWNER}/${REPO}#${number} har ${issue.subIssuesSummary.total} tickets, men siden viser bare ${MAX_MAP_TICKETS}`,
+        );
+    }
+    return buildMapGraph(
+        {
+            number: issue.number,
+            title: issue.title,
+            url: issue.url,
+            state: issue.state,
+            closedAt: issue.closedAt,
+            body: issue.body,
+        },
+        issue.subIssues.nodes.map(toIssue),
+    );
 }
 
 function latest(timestamps: (string | null)[]): string | null {

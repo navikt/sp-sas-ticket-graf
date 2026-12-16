@@ -1,6 +1,6 @@
 import ELK, { type ElkExtendedEdge, type ElkNode } from 'elkjs/lib/elk.bundled.js';
 
-import type { EpicGraph, Ticket } from './tickets';
+import type { Ticket, TicketGraphData } from './tickets';
 
 export const TICKET_WIDTH = 272;
 export const TICKET_HEIGHT = 128;
@@ -40,7 +40,7 @@ const UTEN_FASE_ID = 'uten-fase';
 // ELK legger tickets uten avhengigheter i samme lag, og en fase med mange slike blir en lang kolonne.
 // Det samme gjelder tickets uten fase (fase = null).
 // Usynlige kanter mellom dem gir rader i et rutenett. Kantene brukes bare til layouten og tegnes ikke.
-function gridEdges(graph: EpicGraph, fase: string | null): ElkExtendedEdge[] {
+function gridEdges(graph: TicketGraphData, fase: string | null): ElkExtendedEdge[] {
     const connected = new Set(graph.dependencies.flatMap((it) => [it.blocker, it.blocked]));
     const isolated = graph.tickets.filter((it) => (it.fase ?? null) === fase && !connected.has(it.id));
     const columns = Math.ceil(Math.sqrt(isolated.length));
@@ -53,7 +53,7 @@ function gridEdges(graph: EpicGraph, fase: string | null): ElkExtendedEdge[] {
 
 // Faser uten avhengigheter til andre faser, og med høyere nummer enn alle faser som har det, kalles løse faser.
 // ELK ville stablet dem i første kolonne. I stedet legges de i et eget rutenett, slik som tickets uten avhengigheter.
-function looseFases(graph: EpicGraph): string[] {
+function looseFases(graph: TicketGraphData): string[] {
     const faseOf = new Map(graph.tickets.map((it) => [it.id, it.fase ?? null]));
     const connected = new Set<string>();
     for (const { blocker, blocked } of graph.dependencies) {
@@ -86,7 +86,7 @@ function layoutOptions(): Record<string, string> {
 }
 
 async function layoutElk(
-    graph: EpicGraph,
+    graph: TicketGraphData,
     fases: string[],
     withUtenFase: boolean,
     orderEdges: ElkExtendedEdge[] = [],
@@ -135,7 +135,7 @@ function isAfter(later: Box, earlier: Box): boolean {
 
 // ELK kan legge en senere fase til venstre for og over en tidligere når fasene ikke avhenger av hverandre.
 // Da legges det inn en usynlig kant mellom akkurat de to fasene, og layouten kjøres på nytt til ingen fase havner foran en tidligere.
-async function layoutInOrder(graph: EpicGraph, fases: string[]): Promise<ElkNode> {
+async function layoutInOrder(graph: TicketGraphData, fases: string[]): Promise<ElkNode> {
     const orderEdges: ElkExtendedEdge[] = [];
     for (;;) {
         const result = await layoutElk(graph, fases, true, orderEdges);
@@ -188,7 +188,7 @@ function fitScore(width: number, height: number): number {
     return Math.max(width / 16, height / 9);
 }
 
-export async function layoutGraph(graph: EpicGraph): Promise<GraphLayout> {
+export async function layoutGraph(graph: TicketGraphData): Promise<GraphLayout> {
     const loose = new Set(looseFases(graph));
     const mainFases = graph.phases.map((it) => it.key).filter((it) => !loose.has(it));
     const hasMain = mainFases.length > 0 || graph.tickets.some((it) => !it.fase);

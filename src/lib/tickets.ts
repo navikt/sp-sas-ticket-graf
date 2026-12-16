@@ -12,6 +12,12 @@ export const AVKLARINGSTYPER = ['fag', 'juridisk', 'design', 'teknisk'] as const
 
 export type Avklaringstype = (typeof AVKLARINGSTYPER)[number];
 
+export const WAYFINDER_PREFIX = 'wayfinder:';
+export const WAYFINDER_MAP_LABEL = 'wayfinder:map';
+export const WAYFINDER_TYPES = ['research', 'prototype', 'grilling', 'task'] as const;
+
+export type WayfinderType = (typeof WAYFINDER_TYPES)[number];
+
 export interface Assignee {
     login: string;
     avatarUrl: string | null;
@@ -51,6 +57,7 @@ export interface Ticket {
     external: boolean;
     epic: string | null;
     avklaring: Avklaringstype | null;
+    wayfinder: WayfinderType | null;
 }
 
 export interface Dependency {
@@ -74,6 +81,8 @@ export interface EpicGraph {
     counts: Record<Status, number>;
 }
 
+export type TicketGraphData = Pick<EpicGraph, 'tickets' | 'dependencies' | 'phases'>;
+
 export function ticketId(repository: string, number: number): string {
     return `${repository}#${number}`;
 }
@@ -86,6 +95,11 @@ export function epicOf(labels: string[]): string | null {
 export function avklaringstypeOf(labels: string[]): Avklaringstype | null {
     const types = labels.map((it) => it.startsWith(AVKLARING_PREFIX) && it.slice(AVKLARING_PREFIX.length));
     return AVKLARINGSTYPER.find((it) => types.includes(it)) ?? null;
+}
+
+export function wayfinderTypeOf(labels: string[]): WayfinderType | null {
+    const types = labels.map((it) => it.startsWith(WAYFINDER_PREFIX) && it.slice(WAYFINDER_PREFIX.length));
+    return WAYFINDER_TYPES.find((it) => types.includes(it)) ?? null;
 }
 
 export function deriveStatus(issue: {
@@ -166,6 +180,20 @@ export function buildEpicGraph(epic: string, epicIssues: Issue[]): EpicGraph {
     const specIssue = epicIssues.find((it) => it.labels.includes(SPEC_LABEL));
     const spec = specIssue ? { number: specIssue.number, title: specIssue.title, url: specIssue.url } : null;
     const issues = epicIssues.filter((it) => !it.labels.includes(SPEC_LABEL));
+    const { tickets, dependencies } = buildTickets(issues, epic);
+
+    const sorted = [...tickets].sort((a, b) => Number(a.external) - Number(b.external) || a.number - b.number);
+    const counts = countStatuses(sorted.filter((it) => !it.external).map((it) => it.status));
+
+    const phases = derivePhases(sorted, dependencies, specIssue ? parseFaser(specIssue.body) : new Map());
+    return { epic, spec, tickets: sorted, dependencies, phases, counts };
+}
+
+/**
+ * Lager tickets av issuene i samme rekkefølge, med blokkeringene utenfor issuene til slutt.
+ * `epic` er `null` når issuene ikke hører til en epic, for eksempel ticketene i et wayfinder-kart.
+ */
+export function buildTickets(issues: Issue[], epic: string | null): { tickets: Ticket[]; dependencies: Dependency[] } {
     const tickets = new Map<string, Ticket>();
 
     for (const issue of issues) {
@@ -181,8 +209,9 @@ export function buildEpicGraph(epic: string, epicIssues: Issue[]): EpicGraph {
             repos: parseRepos(issue.body),
             assignees: issue.assignees,
             external: false,
-            epic,
+            epic: epic ?? epicOf(issue.labels),
             avklaring: avklaringstypeOf(issue.labels),
+            wayfinder: wayfinderTypeOf(issue.labels),
         });
     }
 
@@ -205,15 +234,19 @@ export function buildEpicGraph(epic: string, epicIssues: Issue[]): EpicGraph {
                     external: true,
                     epic: epicOf(blocker.labels),
                     avklaring: avklaringstypeOf(blocker.labels),
+                    wayfinder: wayfinderTypeOf(blocker.labels),
                 });
             }
             dependencies.push({ id: `${id}->${blocked}`, blocker: id, blocked });
         }
     }
 
-    const sorted = [...tickets.values()].sort((a, b) => Number(a.external) - Number(b.external) || a.number - b.number);
-    const counts = countStatuses(sorted.filter((it) => !it.external).map((it) => it.status));
-
-    const phases = derivePhases(sorted, dependencies, specIssue ? parseFaser(specIssue.body) : new Map());
-    return { epic, spec, tickets: sorted, dependencies, phases, counts };
+    const all = [...tickets.values()];
+    return {
+        tickets: [
+            ...all.filter((it) => !it.external),
+            ...all.filter((it) => it.external).sort((a, b) => a.number - b.number),
+        ],
+        dependencies,
+    };
 }

@@ -189,3 +189,47 @@ test('viser grafen i fullskjerm og går tilbake', async ({ page }) => {
     await expect(knapp).toHaveAccessibleName('Vis i fullskjerm');
     expect(await page.evaluate(() => document.fullscreenElement)).toBeNull();
 });
+
+test('forsiden lister wayfinder-kartene', async ({ page }) => {
+    await page.goto('/');
+
+    const card = page.getByTestId('aapne-kart').getByTestId('kart-card');
+    await expect(card).toHaveCount(1);
+    await expect(card).toContainText('Eksempel på et wayfinder-kart');
+    await expect(card.getByRole('link').first()).toHaveAttribute('href', '/kart/960');
+});
+
+test('viser et wayfinder-kart med destinasjon, frontier og graf', async ({ page }) => {
+    await page.goto('/kart/960');
+
+    await expect(page.getByRole('heading', { name: 'Eksempel på et wayfinder-kart' })).toBeVisible();
+    await expect(page.getByTestId('destinasjon')).toContainText('En spec i');
+    await expect(page.getByTestId('progress-label')).toHaveText('1 av 6 løst');
+
+    const frontier = page.getByTestId('frontieren').getByTestId('kart-ticket');
+    await expect(frontier).toHaveCount(2);
+    await expect(frontier.nth(0)).toHaveAttribute('data-number', '963');
+    await expect(frontier.nth(0).getByTestId('neste')).toBeVisible();
+    await expect(frontier.nth(1).getByTestId('neste')).toHaveCount(0);
+
+    const tatt = page.getByTestId('tatt').getByTestId('kart-ticket');
+    await expect(tatt).toHaveCount(1);
+    await expect(tatt).toHaveAttribute('data-number', '962');
+
+    const graph = page.getByRole('region', { name: 'Avhengighetsgraf' });
+    await expect(graph.getByTestId('ticket')).toHaveCount(7);
+    await expect(graph.locator('[data-testid="ticket"][data-next="true"]')).toHaveAttribute('data-number', '963');
+    await expect(graph.locator('[data-testid="ticket"][data-number="964"]').getByTestId('wayfinder-type')).toHaveText(
+        'Prototype · HITL',
+    );
+
+    await expect(page.getByTestId('beslutninger')).toContainText('Undersøke hvordan eksempel-appen deployes');
+    await expect(page.getByTestId('ikke-spesifisert')).toContainText('Arbeidsflyt for designere');
+    await expect(page.getByTestId('kart-rad')).toHaveCount(6);
+});
+
+test('viser en feilside for kart som ikke finnes', async ({ page }) => {
+    await page.goto('/kart/999');
+
+    await expect(page.getByText('Fant ikke kartet')).toBeVisible();
+});

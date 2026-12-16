@@ -19,6 +19,7 @@ function ticket(number: number, fase: string): Ticket {
         assignees: [],
         external: false,
         avklaring: null,
+        wayfinder: null,
         epic: 'eksempel',
     };
 }

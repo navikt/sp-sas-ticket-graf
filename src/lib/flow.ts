@@ -4,16 +4,26 @@ import { formatDate } from './format';
 import type { GraphLayout } from './layout';
 import { TICKET_HEIGHT, TICKET_WIDTH } from './layout';
 import type { Phase } from './phases';
-import type { EpicGraph, Ticket } from './tickets';
+import type { Ticket, TicketGraphData } from './tickets';
 
-export type TicketNodeData = { ticket: Ticket; closedLabel: string | null; closesPhase: string | null };
+export type TicketNodeData = {
+    ticket: Ticket;
+    closedLabel: string | null;
+    closesPhase: string | null;
+    next: boolean;
+};
 export type FaseNodeData = { phase: Phase; finishedLabel: string | null };
 
 export type TicketNode = Node<TicketNodeData, 'ticket'>;
 export type FaseNode = Node<FaseNodeData, 'fase'>;
 export type FlowNode = TicketNode | FaseNode;
 
-export function toFlow(graph: EpicGraph, layout: GraphLayout): { nodes: FlowNode[]; edges: Edge[] } {
+/** `nextId` er ticketen som skal tas først, for eksempel den første på frontieren i et wayfinder-kart. */
+export function toFlow(
+    graph: TicketGraphData,
+    layout: GraphLayout,
+    nextId: string | null = null,
+): { nodes: FlowNode[]; edges: Edge[] } {
     const phaseByKey = new Map(graph.phases.map((it) => [it.key, it]));
     const gates = new Map(graph.phases.flatMap((it) => (it.gate ? [[it.gate, it.key] as const] : [])));
 
@@ -40,6 +50,7 @@ export function toFlow(graph: EpicGraph, layout: GraphLayout): { nodes: FlowNode
             ticket,
             closedLabel: ticket.closedAt ? formatDate(ticket.closedAt) : null,
             closesPhase: gates.get(ticket.id) ?? null,
+            next: ticket.id === nextId,
         },
         width: TICKET_WIDTH,
         height: TICKET_HEIGHT,

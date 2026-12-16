@@ -4,10 +4,11 @@ import { Avklaringer } from '@/components/Avklaringer';
 import { ErrorPanel } from '@/components/ErrorPanel';
 import { Progress } from '@/components/Progress';
 import type { Avklaring } from '@/lib/avklaringer';
-import { loadAvklaringer, loadEpicSummary, loadEpics, now } from '@/lib/data';
+import { loadAvklaringer, loadEpicSummary, loadEpics, loadMaps, now } from '@/lib/data';
 import { epicTitle } from '@/lib/format';
 import { statusStyle } from '@/lib/status-style';
 import { type Epic, INACTIVE_AFTER_DAYS, isEpicDone, isEpicInactive, type Status, STATUSES } from '@/lib/tickets';
+import { mapTitle, type MapSummary } from '@/lib/wayfinder';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,11 +17,13 @@ type EpicOverview = { epic: Epic; counts: Record<Status, number>; lastUpdatedAt:
 export default async function Home() {
     let overview: EpicOverview[];
     let avklaringer: Avklaring[];
+    let maps: MapSummary[];
     try {
         const epics = await loadEpics();
-        [overview, avklaringer] = await Promise.all([
+        [overview, avklaringer, maps] = await Promise.all([
             Promise.all(epics.map(async (epic) => ({ epic, ...(await loadEpicSummary(epic.slug)) }))),
             loadAvklaringer(),
+            loadMaps(),
         ]);
     } catch (error) {
         return <ErrorPanel error={error} />;
@@ -81,8 +84,89 @@ export default async function Home() {
                 </>
             )}
 
+            <WayfinderMaps maps={maps} />
+
             <Avklaringer avklaringer={avklaringer} />
         </main>
+    );
+}
+
+function WayfinderMaps({ maps }: { maps: MapSummary[] }) {
+    if (maps.length === 0) return null;
+    const open = maps.filter((it) => it.state === 'OPEN');
+    const closed = maps.filter((it) => it.state === 'CLOSED');
+
+    return (
+        <section aria-labelledby="wayfinder-kart" className="mt-10">
+            <h2 id="wayfinder-kart" className="text-lg font-semibold text-slate-900">
+                Wayfinder-kart
+            </h2>
+            <p className="mt-1 text-sm text-slate-600">
+                Kart over beslutningene som må tas før veien til destinasjonen er klar.
+            </p>
+            {open.length === 0 ? (
+                <p className="mt-4 text-sm text-slate-500">Ingen åpne kart.</p>
+            ) : (
+                <MapCards maps={open} testId="aapne-kart" />
+            )}
+            {closed.length > 0 && (
+                <details data-testid="lukkede-kart" className="group/kart mt-6">
+                    <summary className="flex cursor-pointer list-none items-center gap-2 font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
+                        <svg
+                            aria-hidden
+                            viewBox="0 0 20 20"
+                            className="h-4 w-4 -rotate-90 text-slate-400 transition group-open/kart:rotate-0"
+                        >
+                            <path
+                                fill="currentColor"
+                                d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z"
+                            />
+                        </svg>
+                        Lukkede kart ({closed.length})
+                    </summary>
+                    <MapCards maps={closed} />
+                </details>
+            )}
+        </section>
+    );
+}
+
+function MapCards({ maps, testId }: { maps: MapSummary[]; testId?: string }) {
+    return (
+        <ul data-testid={testId} className="mt-4 grid gap-4 sm:grid-cols-2">
+            {maps.map((map) => {
+                const total = STATUSES.reduce((sum, it) => sum + map.counts[it], 0);
+                return (
+                    <li key={map.number}>
+                        <Link
+                            href={`/kart/${map.number}`}
+                            data-testid="kart-card"
+                            className="group block h-full rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
+                        >
+                            <div className="flex items-start justify-between gap-3">
+                                <h3 className="font-semibold text-slate-900 group-hover:text-blue-700">
+                                    {mapTitle(map.title)}
+                                </h3>
+                                <span className="shrink-0 text-sm text-slate-500 tabular-nums">
+                                    {map.counts.ferdig}/{total}
+                                </span>
+                            </div>
+                            <p className="mt-1 text-sm text-slate-500">Kart #{map.number}</p>
+                            <Progress counts={map.counts} className="mt-4" />
+                            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
+                                {STATUSES.filter((it) => map.counts[it] > 0).map((it) => (
+                                    <span key={it} className="inline-flex items-center gap-1.5">
+                                        <span className={`h-2 w-2 rounded-full ${statusStyle[it].dot}`} />
+                                        {map.counts[it]}{' '}
+                                        {it === 'klar' ? 'på frontieren' : statusStyle[it].label.toLowerCase()}
+                                    </span>
+                                ))}
+                            </div>
+                        </Link>
+                    </li>
+                );
+            })}
+        </ul>
     );
 }
 

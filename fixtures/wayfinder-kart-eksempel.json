@@ -1,0 +1,310 @@
+{
+    "repository": {
+        "issue": {
+            "number": 960,
+            "title": "Kart: Eksempel på et wayfinder-kart",
+            "url": "https://github.com/navikt/sp-sas-issues/issues/960",
+            "state": "OPEN",
+            "closedAt": null,
+            "body": "## Destination\n\nEn spec i `navikt/sp-sas-issues` for demoer av eksempel-appen per PR. Specen skal kunne deles opp i tickets med `/to-tickets`.\n\n## Notes\n\n- Oppdiktet kart for mock.\n- Skills hver økt bør bruke: `grilling` og `domain-modeling`.\n- Faste rammer:\n  - Bare mock-data.\n  - Én replica og små ressurser.\n\n## Decisions so far\n\n<!-- the index: one line per closed ticket -->\n\n- [Undersøke hvordan eksempel-appen deployes](https://github.com/navikt/sp-sas-issues/issues/961): appen deployes med **nais apply** fra en workflow.\n\n## Not yet specified\n\n- **Arbeidsflyt for designere**: hvordan en designer går fra idé til delt demo. Venter på deploy-oppsettet.\n- **Testdata**: om designere kan legge til egne testpersoner.\n\n## Out of scope\n\n- Demoer av andre apper enn eksempel-appen.\n",
+            "labels": {
+                "nodes": [
+                    {
+                        "name": "wayfinder:map"
+                    }
+                ]
+            },
+            "subIssuesSummary": {
+                "total": 6
+            },
+            "subIssues": {
+                "nodes": [
+                    {
+                        "number": 961,
+                        "title": "Undersøke hvordan eksempel-appen deployes",
+                        "url": "https://github.com/navikt/sp-sas-issues/issues/961",
+                        "state": "CLOSED",
+                        "closedAt": "2026-11-05T10:00:00Z",
+                        "updatedAt": "2026-11-05T10:00:00Z",
+                        "body": "## Question\n\nHvordan deployes eksempel-appen?\n",
+                        "repository": {
+                            "nameWithOwner": "navikt/sp-sas-issues"
+                        },
+                        "assignees": {
+                            "nodes": [
+                                {
+                                    "login": "eksempel-utvikler",
+                                    "avatarUrl": null
+                                }
+                            ]
+                        },
+                        "labels": {
+                            "nodes": [
+                                {
+                                    "name": "wayfinder:research"
+                                }
+                            ]
+                        },
+                        "issueDependenciesSummary": {
+                            "blockedBy": 0,
+                            "totalBlockedBy": 0
+                        },
+                        "blockedBy": {
+                            "nodes": []
+                        }
+                    },
+                    {
+                        "number": 962,
+                        "title": "Bestemme URL-skjema for demoene",
+                        "url": "https://github.com/navikt/sp-sas-issues/issues/962",
+                        "state": "OPEN",
+                        "closedAt": null,
+                        "updatedAt": "2026-11-10T09:00:00Z",
+                        "body": "## Question\n\nHvilket URL-skjema skal demoene ha?\n",
+                        "repository": {
+                            "nameWithOwner": "navikt/sp-sas-issues"
+                        },
+                        "assignees": {
+                            "nodes": [
+                                {
+                                    "login": "eksempel-utvikler",
+                                    "avatarUrl": null
+                                }
+                            ]
+                        },
+                        "labels": {
+                            "nodes": [
+                                {
+                                    "name": "wayfinder:grilling"
+                                }
+                            ]
+                        },
+                        "issueDependenciesSummary": {
+                            "blockedBy": 0,
+                            "totalBlockedBy": 1
+                        },
+                        "blockedBy": {
+                            "nodes": [
+                                {
+                                    "number": 961,
+                                    "title": "Undersøke hvordan eksempel-appen deployes",
+                                    "url": "https://github.com/navikt/sp-sas-issues/issues/961",
+                                    "state": "CLOSED",
+                                    "closedAt": "2026-11-05T10:00:00Z",
+                                    "repository": {
+                                        "nameWithOwner": "navikt/sp-sas-issues"
+                                    },
+                                    "assignees": {
+                                        "nodes": []
+                                    },
+                                    "labels": {
+                                        "nodes": [
+                                            {
+                                                "name": "wayfinder:research"
+                                            }
+                                        ]
+                                    },
+                                    "issueDependenciesSummary": {
+                                        "blockedBy": 0
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "number": 963,
+                        "title": "Undersøke hvordan mock-tilstanden lagres",
+                        "url": "https://github.com/navikt/sp-sas-issues/issues/963",
+                        "state": "OPEN",
+                        "closedAt": null,
+                        "updatedAt": "2026-11-04T09:00:00Z",
+                        "body": "## Question\n\nHvor ligger mock-tilstanden?\n",
+                        "repository": {
+                            "nameWithOwner": "navikt/sp-sas-issues"
+                        },
+                        "assignees": {
+                            "nodes": []
+                        },
+                        "labels": {
+                            "nodes": [
+                                {
+                                    "name": "wayfinder:research"
+                                }
+                            ]
+                        },
+                        "issueDependenciesSummary": {
+                            "blockedBy": 0,
+                            "totalBlockedBy": 0
+                        },
+                        "blockedBy": {
+                            "nodes": []
+                        }
+                    },
+                    {
+                        "number": 964,
+                        "title": "Prototype på lenken til demoen i PR-en",
+                        "url": "https://github.com/navikt/sp-sas-issues/issues/964",
+                        "state": "OPEN",
+                        "closedAt": null,
+                        "updatedAt": "2026-11-04T09:00:00Z",
+                        "body": "## Question\n\nHvordan skal lenken se ut?\n",
+                        "repository": {
+                            "nameWithOwner": "navikt/sp-sas-issues"
+                        },
+                        "assignees": {
+                            "nodes": []
+                        },
+                        "labels": {
+                            "nodes": [
+                                {
+                                    "name": "wayfinder:prototype"
+                                }
+                            ]
+                        },
+                        "issueDependenciesSummary": {
+                            "blockedBy": 0,
+                            "totalBlockedBy": 0
+                        },
+                        "blockedBy": {
+                            "nodes": []
+                        }
+                    },
+                    {
+                        "number": 965,
+                        "title": "Bestemme deploy-oppsett og rydding",
+                        "url": "https://github.com/navikt/sp-sas-issues/issues/965",
+                        "state": "OPEN",
+                        "closedAt": null,
+                        "updatedAt": "2026-11-04T09:00:00Z",
+                        "body": "## Question\n\nHvordan skal løypa se ut?\n",
+                        "repository": {
+                            "nameWithOwner": "navikt/sp-sas-issues"
+                        },
+                        "assignees": {
+                            "nodes": []
+                        },
+                        "labels": {
+                            "nodes": [
+                                {
+                                    "name": "wayfinder:grilling"
+                                }
+                            ]
+                        },
+                        "issueDependenciesSummary": {
+                            "blockedBy": 2,
+                            "totalBlockedBy": 2
+                        },
+                        "blockedBy": {
+                            "nodes": [
+                                {
+                                    "number": 962,
+                                    "title": "Bestemme URL-skjema for demoene",
+                                    "url": "https://github.com/navikt/sp-sas-issues/issues/962",
+                                    "state": "OPEN",
+                                    "closedAt": null,
+                                    "repository": {
+                                        "nameWithOwner": "navikt/sp-sas-issues"
+                                    },
+                                    "assignees": {
+                                        "nodes": [
+                                            {
+                                                "login": "eksempel-utvikler",
+                                                "avatarUrl": null
+                                            }
+                                        ]
+                                    },
+                                    "labels": {
+                                        "nodes": [
+                                            {
+                                                "name": "wayfinder:grilling"
+                                            }
+                                        ]
+                                    },
+                                    "issueDependenciesSummary": {
+                                        "blockedBy": 0
+                                    }
+                                },
+                                {
+                                    "number": 963,
+                                    "title": "Undersøke hvordan mock-tilstanden lagres",
+                                    "url": "https://github.com/navikt/sp-sas-issues/issues/963",
+                                    "state": "OPEN",
+                                    "closedAt": null,
+                                    "repository": {
+                                        "nameWithOwner": "navikt/sp-sas-issues"
+                                    },
+                                    "assignees": {
+                                        "nodes": []
+                                    },
+                                    "labels": {
+                                        "nodes": [
+                                            {
+                                                "name": "wayfinder:research"
+                                            }
+                                        ]
+                                    },
+                                    "issueDependenciesSummary": {
+                                        "blockedBy": 0
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "number": 966,
+                        "title": "Skaffe tilgang til dev-gcp for workflowen",
+                        "url": "https://github.com/navikt/sp-sas-issues/issues/966",
+                        "state": "OPEN",
+                        "closedAt": null,
+                        "updatedAt": "2026-11-04T09:00:00Z",
+                        "body": "## Question\n\nWorkflowen trenger tilgang til namespacet.\n",
+                        "repository": {
+                            "nameWithOwner": "navikt/sp-sas-issues"
+                        },
+                        "assignees": {
+                            "nodes": []
+                        },
+                        "labels": {
+                            "nodes": [
+                                {
+                                    "name": "wayfinder:task"
+                                }
+                            ]
+                        },
+                        "issueDependenciesSummary": {
+                            "blockedBy": 1,
+                            "totalBlockedBy": 1
+                        },
+                        "blockedBy": {
+                            "nodes": [
+                                {
+                                    "number": 970,
+                                    "title": "Avklare: Hvem eier namespacet for demoene?",
+                                    "url": "https://github.com/navikt/sp-sas-issues/issues/970",
+                                    "state": "OPEN",
+                                    "closedAt": null,
+                                    "repository": {
+                                        "nameWithOwner": "navikt/sp-sas-issues"
+                                    },
+                                    "assignees": {
+                                        "nodes": []
+                                    },
+                                    "labels": {
+                                        "nodes": [
+                                            {
+                                                "name": "avklaring:teknisk"
+                                            }
+                                        ]
+                                    },
+                                    "issueDependenciesSummary": {
+                                        "blockedBy": 0
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

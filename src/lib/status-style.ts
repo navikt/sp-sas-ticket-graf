@@ -1,4 +1,4 @@
-import type { Avklaringstype, Status } from './tickets';
+import type { Avklaringstype, Status, WayfinderType } from './tickets';
 
 interface StatusStyle {
     label: string;
@@ -66,3 +66,31 @@ export const avklaringStyle: Record<Avklaringstype, { label: string; chip: strin
     design: { label: 'Design', chip: 'bg-pink-50 text-pink-700 ring-pink-600/20' },
     teknisk: { label: 'Teknisk', chip: 'bg-cyan-50 text-cyan-800 ring-cyan-600/20' },
 };
+
+export const wayfinderStyle: Record<WayfinderType, { label: string; mode: string; chip: string; description: string }> =
+    {
+        research: {
+            label: 'Research',
+            mode: 'AFK',
+            chip: 'bg-indigo-50 text-indigo-700 ring-indigo-600/20',
+            description: 'Finner fakta som en beslutning venter på. Agenten gjør det alene.',
+        },
+        prototype: {
+            label: 'Prototype',
+            mode: 'HITL',
+            chip: 'bg-fuchsia-50 text-fuchsia-700 ring-fuchsia-600/20',
+            description: 'Lager noe enkelt og konkret å reagere på, sammen med et menneske.',
+        },
+        grilling: {
+            label: 'Grilling',
+            mode: 'HITL',
+            chip: 'bg-orange-50 text-orange-800 ring-orange-600/25',
+            description: 'En samtale med et menneske som ender i en beslutning.',
+        },
+        task: {
+            label: 'Oppgave',
+            mode: 'HITL/AFK',
+            chip: 'bg-teal-50 text-teal-800 ring-teal-600/20',
+            description: 'Arbeid som må gjøres før en beslutning kan tas.',
+        },
+    };
